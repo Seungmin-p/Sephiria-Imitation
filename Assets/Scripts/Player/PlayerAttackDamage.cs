@@ -21,7 +21,7 @@ public class PlayerAttackDamage : MonoBehaviour
         if (isCritical)
             damage += (damage * player.Stats.CriticalDamage);
 
-        return new AttackData(damage, attackDirection, isCritical, ElementType.Physical, DamageSource.Player);
+        return new AttackData(damage, attackDirection, isCritical, ElementType.Physical, DamageSource.Player, player.Stats.FixedDamage, player.Stats.SuperArmorDamageMultiplier);
     }
 
     //물리 기반 데미지 공식
@@ -30,7 +30,7 @@ public class PlayerAttackDamage : MonoBehaviour
         float damage = player.Stats.PhysicalDamage;
 
         damage *= GetAttackCoefficient(attackCombo);
-        damage *= player.Stats.WeaponDamageMultiplier;
+        damage *= player.Stats.FinalWeaponDamageMultiplier;
         damage *= GetAttackTypeMultiplier();
         damage *= player.Stats.FinalDamage;
 

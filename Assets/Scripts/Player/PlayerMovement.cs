@@ -14,7 +14,6 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] float dashSpeed = 25f; //대시 속도
     [SerializeField] float dashDuration = 0.15f; //대시 지속 시간
     [SerializeField] float dashRechargeTime = 1f; //대시 쿨타임
-    [SerializeField] int maxDashCount = 2; //최대 대시 회수
 
     //이벤트
     public event Action OnDashChanged;
@@ -38,12 +37,12 @@ public class PlayerMovement : MonoBehaviour
     public bool DashFinishedCondition => dashFinishedCondition;
     public bool DashActionTrigger => dashActionTrigger;
     public int CurrentDashCount => currentDashCount;
-    public int MaxDashCount => maxDashCount;
+    public int MaxDashCount => player.Stats.MaxDashCount;
     public float DashRechargeProgress => dashRechargeTime > 0f ? Mathf.Clamp01(dashRechargeTimer / dashRechargeTime) : 1f;
 
     private void Awake()
     {
-        currentDashCount = maxDashCount;
+        currentDashCount = MaxDashCount;
         
         slideMovement = new Rigidbody2D.SlideMovement
         {
@@ -56,6 +55,13 @@ public class PlayerMovement : MonoBehaviour
         };
 
         slideMovement.SetLayerMask(collisionMask);
+    }
+    
+    private void OnEnable()
+    {
+        player.Stats.OnMaxDashCountChanged += UpdateMaxDashCount;
+
+        UpdateMaxDashCount();
     }
 
     //플레이어 이동 입력 받기
@@ -103,11 +109,24 @@ public class PlayerMovement : MonoBehaviour
     {
         dashFinishedCondition = value;
     }
+    
+    //최대 대시 회수 변경 처리
+    private void UpdateMaxDashCount()
+    {
+        //최대 회수를 초과하는 대시 제거
+        currentDashCount = Mathf.Min(currentDashCount, MaxDashCount);
+
+        //모든 대시가 충전된 상태라면 충전 타이머 초기화
+        if (currentDashCount >= MaxDashCount)
+            dashRechargeTimer = 0f;
+
+        OnDashChanged?.Invoke();
+    }
 
     //대시 재충전
     public void UpdateDashRecharge()
     {
-        if(currentDashCount >= maxDashCount) return;
+        if(currentDashCount >= MaxDashCount) return;
 
         //현재 대시 카운트가 최대가 아니라면
         dashRechargeTimer += Time.deltaTime;
@@ -126,5 +145,10 @@ public class PlayerMovement : MonoBehaviour
     {
         inputVec = Vector2.zero;
         dashActionTrigger = false;
+    }
+    
+    private void OnDisable()
+    {
+        player.Stats.OnMaxDashCountChanged -= UpdateMaxDashCount;
     }
 }

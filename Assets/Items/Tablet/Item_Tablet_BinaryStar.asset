@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c12d2848b3e80a4faf67e3b14271403, type: 3}
+  m_Name: Item_Tablet_BinaryStar
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.TabletItemData
+  _id: 2010
+  _name: "\uC30D\uC131"
+  _iconSprite: {fileID: 21300000, guid: f22a03d8e23cb074799afe8a1fee1e40, type: 3}
+  _rarity: 1
+  _iconScale: 0.8
+  _modifiers:
+  - _offset: {x: 0, y: 2}
+    _levelChange: 2
+  - _offset: {x: 0, y: -2}
+    _levelChange: 2
+  _cannotRotate: 0

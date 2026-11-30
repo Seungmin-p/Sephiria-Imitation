@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_FaultfinderNeedle
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1012
+  _name: "\uACB0\uD568 \uD0D0\uCE68\uBD09"
+  _iconSprite: {fileID: 21300000, guid: b0c112831ba489e4e89b7c3fb3b6f794, type: 3}
+  _rarity: 2
+  _iconScale: 0.7
+  _setType: 2
+  _levels:
+  - _modifiers:
+    - _type: 10
+      _value: 0.03
+  - _modifiers:
+    - _type: 10
+      _value: 0.06
+  - _modifiers:
+    - _type: 10
+      _value: 0.09
+  - _modifiers:
+    - _type: 10
+      _value: 0.12
+  - _modifiers:
+    - _type: 10
+      _value: 0.15
+  - _modifiers:
+    - _type: 10
+      _value: 0.18
+  - _modifiers:
+    - _type: 10
+      _value: 0.21
+  _effectDescription: '- {CriticalChance} {Value}'
+  _subDescription: "\uC8FC\uB85C \uD6C8\uB828\uC18C \uAD50\uAD00\uACFC \uB9C8\uBC95\uC9C4
+    \uC120\uC0DD\uB2D8\uC774 \uC0AC\uC6A9\uD588\uC2B5\uB2C8\uB2E4."

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_Pinwheel
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1016
+  _name: "\uBC14\uB78C\uAC1C\uBE44"
+  _iconSprite: {fileID: 21300000, guid: b07104ceb5a5b08449dd1f6048a2611b, type: 3}
+  _rarity: 1
+  _iconScale: 0.9
+  _setType: 3
+  _levels:
+  - _modifiers:
+    - _type: 12
+      _value: 0.03
+    - _type: 8
+      _value: 2
+  - _modifiers:
+    - _type: 12
+      _value: 0.06
+    - _type: 8
+      _value: 4
+  - _modifiers:
+    - _type: 12
+      _value: 0.09
+    - _type: 8
+      _value: 6
+  _effectDescription: '- {AttackSpeedMultiplier} {Value:AttackSpeedMultiplier}
+
+    -
+    {Evasion} {Value:Evasion}'
+  _subDescription: "\uC5B8\uB839\uC744 \uC678\uC6B0\uBA74 \uBC14\uB78C\uC774 \uC5C6\uC5B4\uB3C4
+    \uB3CC\uC544\uAC00\uAE30 \uC2DC\uC791\uD55C\uB2E4."

@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_MagmaBead
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1033
+  _name: "\uB9C8\uADF8\uB9C8 \uAD6C\uC2AC"
+  _iconSprite: {fileID: 21300000, guid: cd73bada6e420974390500a94990b33d, type: 3}
+  _rarity: 3
+  _iconScale: 0.5
+  _setType: 5
+  _levels:
+  - _modifiers: []
+  _effectDescription: "\uD654\uC0C1 \uBD80\uC5EC \uC2DC \uCD94\uAC00 \uBD80\uC5EC\n\uD654\uC0C1
+    \uC911\uCCA9"
+  _subDescription: "\uB9C8\uADF8\uB9C8\uC758 \uAE30\uC6B4\uC744 \uBA38\uAE08\uC740
+    \uAD6C\uC2AC"

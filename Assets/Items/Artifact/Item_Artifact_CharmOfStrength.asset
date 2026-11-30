@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_CharmOfStrength
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1000
+  _name: "\uD798\uC758 \uBD80\uC801"
+  _iconSprite: {fileID: 21300000, guid: f8eb3c40a0506bb49ba5432c7a6377ec, type: 3}
+  _rarity: 0
+  _iconScale: 0.5
+  _setType: 1
+  _levels:
+  - _modifiers:
+    - _type: 3
+      _value: 2
+  - _modifiers:
+    - _type: 3
+      _value: 3
+  - _modifiers:
+    - _type: 3
+      _value: 4
+  - _modifiers:
+    - _type: 3
+      _value: 6
+  _effectDescription: '- {PhysicalDamage} {Value}'
+  _subDescription: "\uBBFF\uC74C\uC9C1\uC2A4\uB7FD\uC9C0 \uC54A\uAC8C '\uD798'\uC774\uB77C
+    \uC801\uD600 \uC788\uB2E4."

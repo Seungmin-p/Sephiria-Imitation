@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_HeartShapedCarrot
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1024
+  _name: "\uD558\uD2B8 \uBAA8\uC591 \uB2F9\uADFC"
+  _iconSprite: {fileID: 21300000, guid: 1a4017fcc23abd74d86e2b321b605b09, type: 3}
+  _rarity: 2
+  _iconScale: 0.65
+  _setType: 4
+  _levels:
+  - _modifiers:
+    - _type: 0
+      _value: 5
+    - _type: 1
+      _value: 5
+  - _modifiers:
+    - _type: 0
+      _value: 10
+    - _type: 1
+      _value: 10
+  - _modifiers:
+    - _type: 0
+      _value: 15
+    - _type: 1
+      _value: 15
+  - _modifiers:
+    - _type: 0
+      _value: 20
+    - _type: 1
+      _value: 20
+  - _modifiers:
+    - _type: 0
+      _value: 30
+    - _type: 1
+      _value: 30
+  _effectDescription: '- {MaxHealth} {Value:MaxHealth}
+
+    - {MaxMana} {Value:MaxMana}'
+  _subDescription: "\uD2B9\uC774\uD55C \uBAA8\uC591\uC758 \uB2F9\uADFC\uC73C\uB85C
+    \uB9CC\uB4E0 \uC544\uD2F0\uD329\uD2B8."

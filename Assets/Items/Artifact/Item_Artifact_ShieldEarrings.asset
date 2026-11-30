@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_ShieldEarrings
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1035
+  _name: "\uBC29\uD328 \uADC0\uAC78\uC774"
+  _iconSprite: {fileID: 21300000, guid: cd88582d9e78bb4459abb471f4af5048, type: 3}
+  _rarity: 1
+  _iconScale: 0.85
+  _setType: 6
+  _levels:
+  - _modifiers:
+    - _type: 0
+      _value: 5
+    - _type: 8
+      _value: -5
+  - _modifiers:
+    - _type: 0
+      _value: 10
+    - _type: 8
+      _value: -4
+  - _modifiers:
+    - _type: 0
+      _value: 15
+    - _type: 8
+      _value: -3
+  - _modifiers:
+    - _type: 0
+      _value: 20
+    - _type: 8
+      _value: -2
+  _effectDescription: '- {MaxHealth} {Value:MaxHealth}
+
+    - {Evasion} {Value:Evasion}'
+  _subDescription: "\uAC80\uACFC \uBC29\uD328\uB85C \uD55C \uC30D\uC758 \uADC0\uAC78\uC774\uAC00
+    \uC644\uC131\uB41C\uB2E4."

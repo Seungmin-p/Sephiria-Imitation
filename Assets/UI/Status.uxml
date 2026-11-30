@@ -151,7 +151,11 @@
                         <ui:VisualElement name="LuckArea" style="flex-grow: 1; height: 30px; flex-direction: row; align-items: center; margin-left: 5px;">
                             <ui:VisualElement name="Icon" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Icon/Keyword.png?fileID=-1808883897588742680&amp;guid=d7f95419fd993f145a77c247cde54c8d&amp;type=3#Luck&quot;); width: 20px; height: 20px;"/>
                             <ui:Label text="행운" name="Text" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(208, 202, 207); font-size: 18px; -unity-text-align: middle-left;"/>
-                            <ui:Label text="10" name="LuckStat" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(255, 255, 255); font-size: 18px; -unity-text-align: middle-right; right: 5px; position: absolute;"/>
+                            <ui:Label text="10" name="LuckStat" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(255, 255, 255); font-size: 18px; -unity-text-align: middle-right; right: 5px; position: absolute;">
+                                <Bindings>
+                                    <ui:DataBinding property="text" data-source-path="Luck" binding-mode="ToTarget"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                         <ui:VisualElement name="ExpArea" style="flex-grow: 1; height: 30px; flex-direction: row; align-items: center; margin-left: 5px;">
                             <ui:VisualElement name="Icon" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Icon/Keyword.png?fileID=-3232044012530541774&amp;guid=d7f95419fd993f145a77c247cde54c8d&amp;type=3#Exp&quot;); width: 20px; height: 20px;"/>
@@ -180,7 +184,11 @@
                         <ui:VisualElement name="TrueDamageArea" style="flex-grow: 1; height: 30px; flex-direction: row; align-items: center; margin-left: 5px;">
                             <ui:VisualElement name="Icon" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Icon/Keyword.png?fileID=-7488634202720762500&amp;guid=d7f95419fd993f145a77c247cde54c8d&amp;type=3#TrueDamage&quot;); width: 20px; height: 20px;"/>
                             <ui:Label text="고정 피해" name="Text" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(208, 202, 207); font-size: 18px; -unity-text-align: middle-left;"/>
-                            <ui:Label text="0" name="TrueDamageStat" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(255, 255, 255); font-size: 18px; -unity-text-align: middle-right; right: 5px; position: absolute;"/>
+                            <ui:Label text="0" name="TrueDamageStat" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(255, 255, 255); font-size: 18px; -unity-text-align: middle-right; right: 5px; position: absolute;">
+                                <Bindings>
+                                    <ui:DataBinding property="text" data-source-path="FixedDamage" binding-mode="ToTarget"/>
+                                </Bindings>
+                            </ui:Label>
                         </ui:VisualElement>
                         <ui:VisualElement name="IgnoreDefenseArea" style="flex-grow: 1; height: 30px; flex-direction: row; align-items: center; margin-left: 5px;">
                             <ui:VisualElement name="Icon" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Icon/Keyword.png?fileID=8019594594155795447&amp;guid=d7f95419fd993f145a77c247cde54c8d&amp;type=3#IgnoreDefense&quot;); width: 20px; height: 20px;"/>
@@ -200,7 +208,7 @@
                             <ui:Label text="무기 피해량" name="Text" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(208, 202, 207); font-size: 18px; -unity-text-align: middle-left;"/>
                             <ui:Label text="100%" name="FinalWeaponDamageStat" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 1px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(255, 255, 255); font-size: 18px; -unity-text-align: middle-right; right: 5px; position: absolute; height: 22px;">
                                 <Bindings>
-                                    <ui:DataBinding property="text" data-source-path="UIWeaponDamageMultiplier" binding-mode="ToTarget"/>
+                                    <ui:DataBinding property="text" data-source-path="UIFinalWeaponDamageMultiplier" binding-mode="ToTarget"/>
                                 </Bindings>
                             </ui:Label>
                         </ui:VisualElement>

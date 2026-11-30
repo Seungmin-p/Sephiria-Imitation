@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_BlueWristGuard
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1007
+  _name: "\uD478\uB978 \uC190\uBAA9 \uBCF4\uD638\uB300"
+  _iconSprite: {fileID: 21300000, guid: cc6f4ff3edc4eec45a5dda1e6d05575a, type: 3}
+  _rarity: 3
+  _iconScale: 0.8
+  _setType: 1
+  _levels:
+  - _modifiers:
+    - _type: 18
+      _value: 0.07
+  - _modifiers:
+    - _type: 18
+      _value: 0.14
+  - _modifiers:
+    - _type: 18
+      _value: 0.21
+  - _modifiers:
+    - _type: 18
+      _value: 0.28
+  - _modifiers:
+    - _type: 18
+      _value: 0.35
+  - _modifiers:
+    - _type: 18
+      _value: 0.42
+  _effectDescription: '- {StrikeAttackDamageMultiplier} {Value}'
+  _subDescription: "\uC2DC\uAC04\uC744 \uB290\uB9AC\uAC8C \uB9CC\uB4E4\uAE30 \uC704\uD574\uC11C
+    \uB9CC\uB4E4\uC5B4\uC9C4 \uC218\uB9CE\uC740 \uC2E4\uD328\uC791 \uC911 \uD558\uB098."

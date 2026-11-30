@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_DriedFlower
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1020
+  _name: "\uB9D0\uB77C\uBC84\uB9B0 \uAF43"
+  _iconSprite: {fileID: 21300000, guid: 93a227689f5c43c44ac9f471c2b5b221, type: 3}
+  _rarity: 0
+  _iconScale: 0.65
+  _setType: 4
+  _levels:
+  - _modifiers:
+    - _type: 10
+      _value: 0.02
+    - _type: 1
+      _value: 2
+  - _modifiers:
+    - _type: 10
+      _value: 0.04
+    - _type: 1
+      _value: 4
+  - _modifiers:
+    - _type: 10
+      _value: 0.06
+    - _type: 1
+      _value: 6
+  _effectDescription: '- {CriticalChance} {Value:CriticalChance}
+
+    - {MaxMana}
+    {Value:MaxMana}'
+  _subDescription: "\uC5B4\uB514\uC11C\uB4E0 \uC529\uC529\uD558\uAC8C \uC790\uB77C\uB294
+    \uAF43\uC744 \uC815\uAC08\uD558\uAC8C \uB9D0\uB9B0 \uAC83."

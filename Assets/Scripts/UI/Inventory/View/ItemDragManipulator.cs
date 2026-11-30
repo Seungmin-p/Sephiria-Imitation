@@ -95,6 +95,7 @@ namespace MyInventory
             {
                 _ghostIcon.style.backgroundImage = originalIcon.style.backgroundImage;
                 _ghostIcon.style.unityBackgroundImageTintColor = Color.white;
+                _ghostIcon.style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
             }
 
             //새 아이콘 객체를 Absolute 로 지정해서, 화면 내 어디든 움직일 수 있게해줌

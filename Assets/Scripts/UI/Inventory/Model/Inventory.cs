@@ -12,16 +12,25 @@ namespace MyInventory
         
         //슬롯별 석판 레벨 보정값
         private readonly int[] _slotLevelChanges;
+        
+        //세트별 보유 아티팩트 개수
+        private readonly Dictionary<ArtifactSetType, int> _setCounts = new Dictionary<ArtifactSetType, int>();
 
         //인벤토리 한 줄의 슬롯 개수
         public int ColumnCount { get; }
 
         //외부 호출용 인벤토리 크기 프로퍼티
         public int Capacity { get; private set; }
+        
+        //현재 보유 중인 아티팩트 세트별 개수
+        public IReadOnlyDictionary<ArtifactSetType, int> SetCounts => _setCounts;
 
         //MVVM 구조를 위한 이벤트
         public event Action<int> OnSlotUpdated; //슬롯 업데이트
         public event Action<int> OnCapacityChanged; //인벤토리 크기 업데이트
+        
+        //인벤토리 변경 완료 이벤트
+        public event Action OnInventoryChanged;
         
         //생성자를 이용해서 초기 세팅 진행
         public Inventory(int initialCapacity, int maxCapacity, int columnCount)
@@ -159,7 +168,7 @@ namespace MyInventory
         }
         
         //인벤토리 내 모든 석판의 레벨 보정을 계산
-        private void RecalculateTabletLevels()
+        private void RecalculateTabletLevelsAndSetCounts()
         {
             //기존 슬롯 보정값 초기화
             Array.Clear(_slotLevelChanges, 0, _slotLevelChanges.Length);
@@ -200,6 +209,9 @@ namespace MyInventory
                 }
             }
 
+            //기존 세트별 보유 개수 초기화
+            _setCounts.Clear();
+
             //계산된 슬롯 보정값을 아티팩트에 적용
             for (int i = 0; i < Capacity; i++)
             {
@@ -210,6 +222,13 @@ namespace MyInventory
 
                 //현재 슬롯의 최종 보정값 적용
                 artifact.AddLevel(_slotLevelChanges[i]);
+
+                //아티팩트의 세트별 보유 개수 합산
+                ArtifactSetType setType = artifact.ArtifactData.SetType;
+                if (setType == ArtifactSetType.None) continue;
+
+                _setCounts.TryGetValue(setType, out int count);
+                _setCounts[setType] = count + 1;
             }
         }
         
@@ -226,7 +245,7 @@ namespace MyInventory
             int[] previousChanges = (int[])_slotLevelChanges.Clone();
             
             //모든 석판의 레벨 보정값 재계산
-            RecalculateTabletLevels();
+            RecalculateTabletLevelsAndSetCounts();
 
             for (int i = 0; i < Capacity; i++)
             {
@@ -241,6 +260,9 @@ namespace MyInventory
 
                 UpdateSlot(i);
             }
+            
+            //인벤토리 변경 완료 이벤트 호출
+            OnInventoryChanged?.Invoke();
         }
         
         //지정한 슬롯의 석판 회전
@@ -263,12 +285,37 @@ namespace MyInventory
         public bool HasItem(int index) => IsValidIndex(index) && _items[index] != null;
         public Item GetItem(int index) => IsValidIndex(index) ? _items[index] : null;
         
+        //특정 세트에 해당하는 아티팩트 보유 개수 반환
+        public int GetSetCount(ArtifactSetType setType)
+        {
+            return _setCounts.TryGetValue(setType, out int count) ? count : 0;
+        }
+        
         public int GetCurrentCount(int index)
         {
             if (!IsValidIndex(index)) return -1;
             if (_items[index] == null) return 0;
             if (!(_items[index] is PotionItem ci)) return 1;
             return ci.Count;
+        }
+        
+        //인벤토리 내 모든 아이템 제거, 실제로는 안쓸수도
+        public void Clear()
+        {
+            List<int> changedSlots = new List<int>();
+
+            for (int i = 0; i < Capacity; i++)
+            {
+                if (_items[i] == null) continue;
+
+                _items[i] = null;
+                changedSlots.Add(i);
+            }
+
+            if (changedSlots.Count == 0) return;
+
+            //석판 레벨 재계산 및 변경된 슬롯 업데이트
+            RecalculateLevelsAndNotifySlots(changedSlots.ToArray());
         }
     }
 }

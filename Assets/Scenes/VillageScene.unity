@@ -63370,6 +63370,14 @@ PrefabInstance:
       propertyPath: mouseCursor
       value: 
       objectReference: {fileID: 1982146038}
+    - target: {fileID: 767066670009199566, guid: c708bdccacc2f024ea203a37875fc4d8, type: 3}
+      propertyPath: _itemSystem
+      value: 
+      objectReference: {fileID: 1082328439}
+    - target: {fileID: 767066670009199566, guid: c708bdccacc2f024ea203a37875fc4d8, type: 3}
+      propertyPath: _inventoryBootstrapper
+      value: 
+      objectReference: {fileID: 1082328439}
     - target: {fileID: 1335696440488233495, guid: c708bdccacc2f024ea203a37875fc4d8, type: 3}
       propertyPath: m_Name
       value: Player
@@ -63398,6 +63406,14 @@ PrefabInstance:
       propertyPath: postProcessingVolume
       value: 
       objectReference: {fileID: 406021151}
+    - target: {fileID: 7915063328097749707, guid: c708bdccacc2f024ea203a37875fc4d8, type: 3}
+      propertyPath: criticalChance
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7915063328097749707, guid: c708bdccacc2f024ea203a37875fc4d8, type: 3}
+      propertyPath: criticalDamage
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 9059473028356844831, guid: c708bdccacc2f024ea203a37875fc4d8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.6

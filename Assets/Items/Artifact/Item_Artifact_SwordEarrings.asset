@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_SwordEarrings
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1011
+  _name: "\uAC80 \uADC0\uAC78\uC774"
+  _iconSprite: {fileID: 21300000, guid: 4cc90eb778dc85240a5a97d0cd3a763f, type: 3}
+  _rarity: 2
+  _iconScale: 0.85
+  _setType: 2
+  _levels:
+  - _modifiers:
+    - _type: 11
+      _value: 0.1
+    - _type: 1
+      _value: -16
+  - _modifiers:
+    - _type: 11
+      _value: 0.16
+    - _type: 1
+      _value: -13
+  - _modifiers:
+    - _type: 11
+      _value: 0.24
+    - _type: 1
+      _value: -10
+  - _modifiers:
+    - _type: 11
+      _value: 0.33
+    - _type: 1
+      _value: -7
+  _effectDescription: '- {CriticalDamage} {Value:CriticalDamage}
+
+    - {MaxMana}
+    {Value:MaxMana}'
+  _subDescription: "\uAC80\uACFC \uBC29\uD328\uB85C \uD55C \uC30D\uC758 \uADC0\uAC78\uC774\uAC00
+    \uC644\uC131\uB41C\uB2E4."

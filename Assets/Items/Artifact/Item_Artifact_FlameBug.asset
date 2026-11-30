@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_FlameBug
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1032
+  _name: "\uD654\uC5FC\uCDA9"
+  _iconSprite: {fileID: 21300000, guid: 06a4ce245e949384fa39301567c11fa6, type: 3}
+  _rarity: 2
+  _iconScale: 0.7
+  _setType: 5
+  _levels:
+  - _modifiers: []
+  _effectDescription: "\uD654\uC0C1 \uC911\uCCA9\n\uD654\uC0C1 \uBD80\uC5EC"
+  _subDescription: "\uC2A4\uC2A4\uB85C \uBC1C\uD654\uD558\uB294 \uB2A5\uB825\uC744
+    \uAC16\uCD98 \uBC8C\uB808. \uC870\uB828\uC774 \uAC00\uB2A5\uD558\uB2E4."

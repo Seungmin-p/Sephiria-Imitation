@@ -136,6 +136,7 @@ GameObject:
   - component: {fileID: 704767359872818461}
   - component: {fileID: 4754251510295554833}
   - component: {fileID: 6882216132522856671}
+  - component: {fileID: 767066670009199566}
   - component: {fileID: 5853866533121677591}
   - component: {fileID: 2968844291459881172}
   - component: {fileID: 1031967490561317834}
@@ -696,6 +697,20 @@ MonoBehaviour:
   thirdAttackCoefficient: 1.7
   dashAttackCoefficient: 0.8
   strikeAttackCoefficient: 2.5
+--- !u!114 &767066670009199566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1335696440488233495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b92174cb6f6253419dafc7726eac7b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ArtifactEffectController
+  _inventoryBootstrapper: {fileID: 0}
+  _playerStats: {fileID: 7915063328097749707}
 --- !u!114 &5853866533121677591
 MonoBehaviour:
   m_ObjectHideFlags: 0

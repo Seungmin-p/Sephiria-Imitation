@@ -103,7 +103,7 @@ namespace MyInventory
         //석판 보정값 표시 여부
         [CreateProperty]
         public StyleEnum<DisplayStyle> SlotLevelChangeVisible => new(
-            (_item == null || _item is PotionItem) && _slotLevelChange != 0
+            _item is not ArtifactItem && _slotLevelChange != 0
                 ? DisplayStyle.Flex
                 : DisplayStyle.None
         );

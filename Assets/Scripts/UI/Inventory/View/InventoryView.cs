@@ -22,19 +22,6 @@ namespace MyInventory
         [Header("석판 전용 슬롯 배경")]
         [SerializeField] Texture2D _tabletSlotBackground;
         
-        [Header("아티팩트 세트 표시 정보")]
-        [SerializeField] ArtifactSetDisplayData[] _artifactSetDisplays;
-        
-        [Header("아이템 효과 표시 정보")]
-        [SerializeField] EffectDisplayData[] _effectDisplays;
-        
-        [Header("포션 효과 표시 정보")]
-        [SerializeField] PotionEffectDisplayData[] _potionEffectDisplays;
-
-        [Header("인벤토리 구성을 위한 슬롯 정보")]
-        //인벤토리 한줄에 들어갈 슬롯의 수, 슬롯의 크기, 슬롯별로 할당된 좌+우 마진 크기
-        [SerializeField] int _columnCount = 6;
-        
         //뷰모델 데이터
         private InventoryViewModel _viewModel;
         
@@ -55,12 +42,9 @@ namespace MyInventory
         
         //현재 드래그 중인 아이템의 원래 슬롯 인덱스
         private int _movingSlotIndex = -1;
-        
-        //인벤토리 한 줄의 슬롯 개수
-        public int ColumnCount => Mathf.Max(1, _columnCount);
 
         //바인딩처리
-        public void Bind(InventoryViewModel viewModel)
+        public void Bind(InventoryViewModel viewModel, ArtifactSetData[] artifactSets, EffectDisplayData[] effectDisplays, PotionEffectDisplayData[] potionEffectDisplays)
         {
             //혹시 모를 중복 바인딩을 방지하기 위한 언바인드 실행
             Unbind();
@@ -82,7 +66,7 @@ namespace MyInventory
 
             //아이템 설명(툴팁) 팝업 초기화
             if (InstantiateAndAttach(_tooltipTemplate) is VisualElement tooltipRoot)
-                _tooltipView = new InventoryTooltipView(tooltipRoot, _tabletCellTemplate, _artifactSetDisplays, _effectDisplays, _potionEffectDisplays);
+                _tooltipView = new InventoryTooltipView(tooltipRoot, _tabletCellTemplate, _viewModel, artifactSets, effectDisplays, potionEffectDisplays);
             
             //슬롯 및 UI 이벤트 설정
             GenerateSlotsUI();
@@ -137,7 +121,8 @@ namespace MyInventory
             _slotViews.Clear();
 
             const float slotGap = 7f;
-            int lastRow = (_viewModel.Capacity - 1) / _columnCount;
+            int columnCount = _viewModel.ColumnCount;
+            int lastRow = (_viewModel.Capacity - 1) / columnCount;
             
             //가방 크기만큼 반복
             for (int i = 0; i < _viewModel.Capacity; i++)
@@ -146,8 +131,8 @@ namespace MyInventory
                 VisualElement slotInstance = _slotTemplate.Instantiate();
 
                 //마지막 열과 마지막 행을 제외하고 간격 적용
-                slotInstance.style.marginRight = (i + 1) % _columnCount == 0 ? 0f : slotGap;
-                slotInstance.style.marginBottom = i / _columnCount == lastRow ? 0f : slotGap;
+                slotInstance.style.marginRight = (i + 1) % columnCount == 0 ? 0f : slotGap;
+                slotInstance.style.marginBottom = i / columnCount == lastRow ? 0f : slotGap;
 
                 _slotArea.Add(slotInstance);
 
@@ -161,7 +146,7 @@ namespace MyInventory
                     realSlotRoot,
                     _root,
                     i,
-                    (fromIdx, toIdx) => _viewModel.RequestSwapSlots(fromIdx, toIdx),
+                    SwapSlotsAndRefreshTooltip,
                     index => _movingSlotIndex = index,
                     index =>
                     {
@@ -181,15 +166,34 @@ namespace MyInventory
                 slotView.OnPointerExitSlot += () =>
                 {
                     if (_hoveredSlotIndex == slotView.Index)
+                    {
                         _hoveredSlotIndex = -1;
-
-                    _tooltipView?.Hide();
+                        _tooltipView?.Hide();
+                    }
                 };
 
                 //슬롯 뷰에 슬롯 뷰 모델 바인딩처리를 진행하고 슬롯 뷰 목록에 추가
                 slotView.Bind(_viewModel.Slots[i]);
                 _slotViews.Add(slotView);
             }
+        }
+        
+        //아이템 이동 이후 현재 슬롯 및 툴팁 갱신
+        private void SwapSlotsAndRefreshTooltip(int fromIdx, int toIdx)
+        {
+            //아이템 이동 요청
+            _viewModel.RequestSwapSlots(fromIdx, toIdx);
+
+            //이동한 슬롯을 현재 마우스가 올라간 슬롯으로 지정
+            _hoveredSlotIndex = toIdx;
+
+            //이동 이후의 슬롯 데이터를 기준으로 툴팁 갱신
+            Item item = _viewModel.Slots[toIdx].Item;
+
+            if (item != null)
+                _tooltipView?.Show(item);
+            else
+                _tooltipView?.Hide();
         }
 
         //I키가 입력되면 실행

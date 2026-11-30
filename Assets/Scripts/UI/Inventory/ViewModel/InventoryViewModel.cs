@@ -14,6 +14,12 @@ namespace MyInventory
         //인벤토리 칸 수를 모델에서 가져오는 프로퍼티
         public int Capacity => _model?.Capacity ?? 0;
         
+        //인벤토리 한 줄의 슬롯 개수
+        public int ColumnCount => _model?.ColumnCount ?? 1;
+        
+        //특정 세트에 해당하는 아티팩트 보유 개수
+        public int GetSetCount(ArtifactSetType setType) { return _model?.GetSetCount(setType) ?? 0; }
+        
         //뷰 영역에서 슬롯을 안전하게 다룰 수 있도록 List 대신 ReadOnlyCollection 사용
         public ReadOnlyCollection<ItemSlotViewModel> Slots { get; }
 

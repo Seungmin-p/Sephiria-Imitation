@@ -95,6 +95,9 @@ public class Player : MonoBehaviour
             UpdateAnimation();
             playerMovement.UpdateDashRecharge();
             playerStats.UpdateManaRegen();
+            
+            //연속 공격 처리
+            UpdateHeldAttack();
         }
 
         actionStateMachine.Update();
@@ -197,6 +200,12 @@ public class Player : MonoBehaviour
         animator.SetBool("IsStrikeAttacking",IsStrikeAttacking);
     }
     
+    //플레이어 공격 애니메이션 속도 설정
+    public void SetAttackAnimationSpeed(float speed)
+    {
+        animator.SetFloat("AttackSpeed", speed);
+    }
+    
     //=================================== 공격 ===================================
     //플레이어 공격 입력 받기
     public void OnAttack(InputAction.CallbackContext context)
@@ -204,6 +213,23 @@ public class Player : MonoBehaviour
         if (context.performed && (mouseCursor.IsUIOpen || IsPointerOverUI())) return;
         
         playerAttack.HandleAttackInput(context);
+    }
+    
+    //공격 버튼을 누르고 있을 때 연속 공격 처리
+    private void UpdateHeldAttack()
+    {
+        if (!playerAttack.IsAttackHeld) return;
+
+        //방어 중에는 자동 공격 요청 제외
+        if (IsGuardHeld) return;
+
+        //일반 공격이 가능한 상태에서만 공격 요청
+        if (!(actionStateMachine.CurrentState is PlayerNoneState || IsComboWait)) return;
+
+        //UI 조작 중 공격 방지
+        if (mouseCursor.IsUIOpen || IsPointerOverUI()) return;
+
+        playerAttack.RequestHeldAttack();
     }
 
     //일반 공격 실행

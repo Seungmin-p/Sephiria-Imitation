@@ -10,13 +10,25 @@ namespace MyInventory
 
         //아이템 종류별 툴팁
         private readonly VisualElement _artifactTooltip;
+        private readonly VisualElement _artifactSetTooltip;
         private readonly VisualElement _potionTooltip;
         private readonly VisualElement _tabletTooltip;
+        
+        //툴팁 아이콘
+        private readonly VisualElement _artifactIcon;
+        private readonly VisualElement _tabletIcon;
+        
+        //툴팁 아이템 이름
+        private readonly Label _artifactName;
+        private readonly Label _tabletName;
         
         //아티팩트 별 표시
         private readonly VisualElement _artifactStarArea;
         private const string StarClass = "artifact-star";
         private const string ActiveStarClass = "artifact-star--active";
+        
+        //세트 고유 효과 설명
+        private readonly Label _setTooltipDescription;
         
         //석판 툴팁에 사용될 영역, 템플릿
         private readonly VisualElement _tabletPreviewGrid;
@@ -31,25 +43,39 @@ namespace MyInventory
         private readonly VisualElement _tabletIncreaseRow;
         private readonly VisualElement _tabletDecreaseRow;
         private readonly VisualElement _tabletRotationDescription;
+        private readonly VisualElement _tabletRotationButton;
 
         public InventoryTooltipView(
-            VisualElement tooltipRootElement, 
-            VisualTreeAsset tabletCellTemplate, 
-            ArtifactSetDisplayData[] artifactSetDisplays, 
+            VisualElement tooltipRootElement,
+            VisualTreeAsset tabletCellTemplate,
+            InventoryViewModel inventoryViewModel,
+            ArtifactSetData[] artifactSets,
             EffectDisplayData[] effectDisplays,
             PotionEffectDisplayData[] potionEffectDisplays) : base(tooltipRootElement)
         {
             //아이템 종류별 툴팁
             _artifactTooltip = RootElement.Q<VisualElement>("ArtifactTooltip");
+            _artifactSetTooltip = RootElement.Q<VisualElement>("ArtifactSetTooltip");
             _potionTooltip = RootElement.Q<VisualElement>("PotionTooltip");
             _tabletTooltip = RootElement.Q<VisualElement>("TabletTooltip");
+            
+            //툴팁 아이콘
+            _artifactIcon = RootElement.Q<VisualElement>("ArtifactIcon");
+            _tabletIcon = RootElement.Q<VisualElement>("TabletIcon");
+            
+            //툴팁 아이템 이름
+            _artifactName = RootElement.Q<Label>("ArtifactName");
+            _tabletName = RootElement.Q<Label>("TabletName");
+            
+            //세트 고유 효과 설명
+            _setTooltipDescription = RootElement.Q<Label>("SetTooltipDescription");
             
             //석판 미리보기
             _tabletPreviewGrid = RootElement.Q<VisualElement>("TabletPreviewGrid");
             _tabletCellTemplate = tabletCellTemplate;
 
             //dataSource 지정
-            _popupViewModel = new InventoryTooltipViewModel(artifactSetDisplays, effectDisplays, potionEffectDisplays);
+            _popupViewModel = new InventoryTooltipViewModel(inventoryViewModel, artifactSets, effectDisplays, potionEffectDisplays);
             RootElement.dataSource = _popupViewModel;
             
             //아티팩트 별 영역
@@ -59,6 +85,7 @@ namespace MyInventory
             _tabletIncreaseRow = RootElement.Q<VisualElement>("TabletIncreaseRow");
             _tabletDecreaseRow = RootElement.Q<VisualElement>("TabletDecreaseRow");
             _tabletRotationDescription = RootElement.Q<VisualElement>("TabletRotationDescription");
+            _tabletRotationButton = RootElement.Q<VisualElement>("TabletRotationButton");
             
             //툴팁 크기 변경 시 중앙 위치 보정
             //Y축 Translate -50%의 오동작으로 인한 직접 조정
@@ -85,6 +112,27 @@ namespace MyInventory
             //데이터를 뷰모델에 전달
             _popupViewModel.Setup(item);
             
+            //아티팩트 세트 툴팁 표시 여부
+            _artifactSetTooltip.style.display = _popupViewModel.HasArtifactSet ? DisplayStyle.Flex : DisplayStyle.None;
+
+            //세트 고유 효과 설명 표시 여부
+            _setTooltipDescription.style.display = string.IsNullOrEmpty(_popupViewModel.ArtifactSetDescriptionText) ? DisplayStyle.None : DisplayStyle.Flex;
+            
+            //아이템 종류에 따른 아이콘 크기 및 이름 색상 설정
+            float iconScale = item.Data.IconScale;
+            Color rarityColor = GetRarityColor(item.Data.Rarity);
+
+            if (item is ArtifactItem)
+            {
+                _artifactIcon.style.scale = new Scale(new Vector2(iconScale, iconScale) * 1.1f);
+                _artifactName.style.color = rarityColor;
+            }
+            else if (item is TabletItem)
+            {
+                _tabletIcon.style.scale = new Scale(new Vector2(iconScale, iconScale) * 1.1f);
+                _tabletName.style.color = rarityColor;
+            }
+            
             //아티팩트 별 생성
             if (item is ArtifactItem artifact)
                 RenderArtifactStars(artifact);
@@ -108,6 +156,19 @@ namespace MyInventory
         {
             _popupViewModel?.Clear();
             base.Hide();
+        }
+        
+        //아이템 등급에 따른 이름 색상
+        private static Color GetRarityColor(ItemRarity rarity)
+        {
+            return rarity switch
+            {
+                ItemRarity.Normal => new Color32(255, 255, 255, 255),
+                ItemRarity.Uncommon => new Color32(73, 153, 255, 255),
+                ItemRarity.Rare => new Color32(255, 210, 0, 255),
+                ItemRarity.Legendary => new Color32(255, 0, 142, 255),
+                _ => Color.white
+            };
         }
 
         //석판 좌표에 따른 미리보기 생성
@@ -153,6 +214,7 @@ namespace MyInventory
                 VisualElement icon = mainCell.Q<VisualElement>("CellIcon");
                 icon.style.backgroundImage = new StyleBackground(data.IconSprite);
                 icon.style.rotate = new Rotate(Angle.Degrees(tablet.Rotation * 90f));
+                icon.style.scale = new Scale(new Vector2(data.IconScale, data.IconScale) * 1.25f);
             }
 
             //효과 셀 생성
@@ -208,6 +270,7 @@ namespace MyInventory
             _tabletIncreaseRow.style.display = hasIncrease ? DisplayStyle.Flex : DisplayStyle.None;
             _tabletDecreaseRow.style.display = hasDecrease ? DisplayStyle.Flex : DisplayStyle.None;
             _tabletRotationDescription.style.display = data.CannotRotate ? DisplayStyle.Flex : DisplayStyle.None;
+            _tabletRotationButton.style.display = data.CannotRotate ? DisplayStyle.None : DisplayStyle.Flex;
         }
         
         //툴팁 크기 변경 시 중앙 위치 보정

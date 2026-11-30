@@ -1,7 +1,7 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/USS/InventoryTooltip.uss?fileID=7433441132597879392&amp;guid=5c4209d83940c21468ad16062b044458&amp;type=3#InventoryTooltip"/>
     <ui:VisualElement name="InventoryTooltip" style="width: 530px; flex-direction: column; position: absolute; top: 50%; left: 85%; translate: -50% 0%; height: auto;">
-        <ui:VisualElement name="ArtifactTooltip" style="flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/ArtifactTooltip_Base.png?fileID=21300000&amp;guid=bcff45629aab7764eb7aa8cbe1c93261&amp;type=3#ArtifactTooltip_Base&quot;); -unity-background-scale-mode: stretch-to-fill; height: auto; flex-grow: 0; display: flex;">
+        <ui:VisualElement name="ArtifactTooltip" style="flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/ArtifactTooltip_Base.png?fileID=21300000&amp;guid=bcff45629aab7764eb7aa8cbe1c93261&amp;type=3#ArtifactTooltip_Base&quot;); -unity-background-scale-mode: stretch-to-fill; height: auto; flex-grow: 0; display: none; margin-bottom: 15px;">
             <ui:VisualElement name="ArtifactHeader" style="flex-direction: row; min-height: 110px; height: 134px; position: relative; width: 100%; flex-shrink: 0;">
                 <ui:VisualElement name="ArtifactHeaderLeft" style="flex-grow: 0; position: absolute; left: 41px; right: 160px; bottom: 42px; top: 0;">
                     <ui:VisualElement name="ArtifactStarArea" style="flex-direction: row; justify-content: center; position: absolute; left: 53%; translate: -50% 0%; align-items: center; top: -5px;"/>
@@ -12,7 +12,7 @@
                             </Bindings>
                         </ui:Label>
                         <ui:VisualElement name="ArtifactSetInfo" style="flex-direction: row; align-items: center; top: 5px;">
-                            <ui:VisualElement name="ArtifactSetIcon" style="width: 28px; height: 28px; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/Icon/InventoryAccessory_New_01.png?fileID=2800000&amp;guid=f91d473be4e6bb54898010708488be83&amp;type=3#InventoryAccessory_New_01&quot;);">
+                            <ui:VisualElement name="ArtifactSetIcon" style="width: 28px; height: 28px; background-image: url(&quot;project://database/Assets/Sprite/UI/Icon/InventoryAccessory_New_01.png?fileID=2800000&amp;guid=f91d473be4e6bb54898010708488be83&amp;type=3#InventoryAccessory_New_01&quot;);">
                                 <Bindings>
                                     <ui:DataBinding property="style.backgroundImage" data-source-path="ArtifactSetIconSprite" binding-mode="ToTarget"/>
                                 </Bindings>
@@ -46,13 +46,13 @@
                     </Bindings>
                 </ui:VisualElement>
                 <ui:VisualElement name="ArtifactBodyInfo" style="flex-grow: 1; left: auto; right: auto; position: relative; width: 442px; padding-bottom: 42px; padding-left: 44px;">
-                    <ui:Label name="ArtifactUniqueLabel" text="[고유]" style="color: rgb(255, 184, 109); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); -unity-font-style: normal; font-size: 20px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 15px; padding-right: 0; padding-bottom: 0; padding-left: 0; opacity: 1;">
+                    <ui:Label name="ArtifactUniqueLabel" text="[고유]" style="color: rgb(255, 184, 109); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); -unity-font-style: normal; font-size: 20px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 15px; padding-right: 0; padding-bottom: 3px; padding-left: 0; opacity: 1;">
                         <Bindings>
                             <ui:DataBinding property="style.opacity" data-source-path="ArtifactEffectOpacity" binding-mode="ToTarget"/>
                         </Bindings>
                     </ui:Label>
                     <ui:VisualElement name="ArtifactEffectArea" style="flex-direction: column;">
-                        <ui:Label text="-물리 피해 (아이콘) +2(색상)" name="Label" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; font-size: 20px; color: rgb(255, 255, 255); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+                        <ui:Label text="-물리 피해 (아이콘) +2(색상)" name="Label" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; font-size: 20px; color: rgb(255, 255, 255); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; white-space: normal;">
                             <Bindings>
                                 <ui:DataBinding property="text" data-source-path="EffectDescriptionText" binding-mode="ToTarget"/>
                             </Bindings>
@@ -73,6 +73,35 @@
                         </Bindings>
                     </ui:Label>
                 </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="ArtifactSetTooltip" style="flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/Potential_Tooltip.png?fileID=2800000&amp;guid=97ebc528b68310c4f86216529da835b2&amp;type=3#Potential_Tooltip&quot;); -unity-background-scale-mode: stretch-to-fill; height: auto; flex-grow: 0; display: flex; -unity-slice-left: 20; -unity-slice-top: 20; -unity-slice-right: 20; -unity-slice-bottom: 20; -unity-slice-scale: 3px; padding-left: 38px; padding-right: 35px; padding-top: 35px; padding-bottom: 38px;">
+            <ui:VisualElement name="ArtifactSetHeader" style="flex-direction: column; min-height: auto; height: auto; position: relative; width: 100%; flex-shrink: 0; padding-left: 8px; padding-right: 8px;">
+                <ui:Label text="콤보 효과" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 12px; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); color: rgb(111, 114, 131); font-size: 18px;"/>
+                <ui:VisualElement name="SetTitle" style="flex-grow: 1; flex-direction: row; align-items: center; margin-top: 15px; margin-bottom: 15px;">
+                    <ui:VisualElement name="SetTooltipIcon" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Icon/InventoryAccessory_New_01.png?fileID=2800000&amp;guid=f91d473be4e6bb54898010708488be83&amp;type=3#InventoryAccessory_New_01&quot;); width: 58px; height: 58px; -unity-background-scale-mode: scale-to-fit;">
+                        <Bindings>
+                            <ui:DataBinding property="style.backgroundImage" data-source-path="ArtifactSetIconSprite" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:VisualElement>
+                    <ui:Label text="견고" name="SetTooltipName" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 15px; color: rgb(97, 217, 159); font-size: 30px; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;);">
+                        <Bindings>
+                            <ui:DataBinding property="text" data-source-path="ArtifactSetNameText" binding-mode="ToTarget"/>
+                        </Bindings>
+                    </ui:Label>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="ArtifactSetBody" style="flex-direction: column; position: relative; width: 100%; top: auto; height: auto; flex-grow: 1; bottom: auto;">
+                <ui:Label text="화염 손길: 화염 피해(디버프 피해 제외)를 가할 때 화상 디버프를 부여합니다. (재사용 대기시간 2초)" name="SetTooltipDescription" style="margin-top: 0; margin-right: 0; margin-bottom: 15px; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; color: rgb(246, 255, 225); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); font-size: 24px; white-space: normal; display: none;">
+                    <Bindings>
+                        <ui:DataBinding property="text" data-source-path="ArtifactSetDescriptionText" binding-mode="ToTarget"/>
+                    </Bindings>
+                </ui:Label>
+                <ui:Label text="(2) +2 물리 피해&#10;(4) +4 물리 피해&#10;(6) +6 물리 피해&#10;(8) +15% 물리 피해 증폭" name="SetTooltipEffectDescription" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; color: rgb(255, 255, 255); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); font-size: 20px; white-space: normal;">
+                    <Bindings>
+                        <ui:DataBinding property="text" data-source-path="ArtifactSetEffectDescriptionText" binding-mode="ToTarget"/>
+                    </Bindings>
+                </ui:Label>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="PotionTooltip" style="display: none; flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/PotionTooltip_Base.png?fileID=21300000&amp;guid=22771e00caeb396429bcc250b351c146&amp;type=3#PotionTooltip_Base&quot;); -unity-background-scale-mode: stretch-to-fill; background-size: 100% 100%; flex-shrink: 1; flex-grow: 0;">
@@ -157,6 +186,10 @@
                     </ui:VisualElement>
                     <ui:VisualElement name="TabletRotationDescription" style="flex-grow: 1; height: 48px; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_FlexibleList.png?fileID=2800000&amp;guid=628da85a925802a4a816919f0ba5060b&amp;type=3#StoneTabletTooltip_FlexibleList&quot;); -unity-slice-left: 8; -unity-slice-right: 5; -unity-slice-scale: 3px; margin-bottom: 4px;">
                         <ui:Label text="회전 불가" name="RotationtText" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; width: 100%; height: 100%; font-size: 22px; color: rgb(255, 0, 0); -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); -unity-text-align: middle-center;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="TabletRotationButton" style="flex-grow: 1; flex-direction: row; justify-content: center; margin-bottom: 6px; margin-top: 4px;">
+                        <ui:VisualElement name="" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Mini_Button_KeyBoard_Small.png?fileID=-212833565271140980&amp;guid=b99490ce7e3573248bacd0ed681123cb&amp;type=3#Mini_Button_KeyBoard_Small_32&quot;); width: 28px; height: 28px;"/>
+                        <ui:Label text="회전" style="margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 10px; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; -unity-font-definition: url(&quot;project://database/Assets/Font/Galmuri9.ttf?fileID=12800000&amp;guid=f20e4956ee312394d8429d72de8486b6&amp;type=3#Galmuri9&quot;); -unity-text-align: middle-center; color: rgb(255, 255, 255); font-size: 20px;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

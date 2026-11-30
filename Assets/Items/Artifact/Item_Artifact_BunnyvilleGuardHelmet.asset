@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ee08c99f6f0f4409ce3ce6eea80843, type: 3}
+  m_Name: Item_Artifact_BunnyvilleGuardHelmet
+  m_EditorClassIdentifier: Assembly-CSharp::MyInventory.ArtifactItemData
+  _id: 1006
+  _name: "\uD1A0\uB07C\uB9C8\uC744 \uACBD\uBE44\uBCD1 \uD22C\uAD6C"
+  _iconSprite: {fileID: 21300000, guid: f63bdf8f246a30f43add13280df88b3b, type: 3}
+  _rarity: 2
+  _iconScale: 0.8
+  _setType: 1
+  _levels:
+  - _modifiers:
+    - _type: 15
+      _value: 0.04
+    - _type: 8
+      _value: -4
+  - _modifiers:
+    - _type: 15
+      _value: 0.08
+    - _type: 8
+      _value: -4
+  - _modifiers:
+    - _type: 15
+      _value: 0.12
+    - _type: 8
+      _value: -8
+  - _modifiers:
+    - _type: 15
+      _value: 0.16
+    - _type: 8
+      _value: -8
+  _effectDescription: '- {FinalWeaponDamageMultiplier} {Value:FinalWeaponDamageMultiplier}
+
+    -
+    {Evasion} {Value:Evasion}'
+  _subDescription: "\uD3C9\uADE0 \uD06C\uAE30 \uD1A0\uB07C\uC758 \uC5BC\uAD74\uC5D0\uB9CC
+    \uB9DE\uC2B5\uB2C8\uB2E4."

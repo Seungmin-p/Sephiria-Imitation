@@ -8,11 +8,12 @@ namespace MyInventory
     public enum ArtifactSetType
     {
         None,
-        Robust,
-        Ember,
-        Sturdy,
-        Shadow,
-        Lake
+        Sturdy, //견고
+        Precision, //정밀
+        Shadow, //그림자
+        Lake, //호수
+        Ember, //잉걸불
+        Guardian //수호
     }
 
     //스탯, 공격 범위 등 각종 보정 데이터
@@ -27,12 +28,20 @@ namespace MyInventory
         LightningDamage,
         Defense,
         Evasion,
+        HitInvincibilityDuration,
         CriticalChance,
         CriticalDamage,
         AttackSpeedMultiplier,
         MoveSpeedMultiplier,
-        AttackRange,
-        DashDistance
+        FinalDamage,
+        FinalWeaponDamageMultiplier,
+        NormalAttackDamageMultiplier,
+        DashAttackDamageMultiplier,
+        StrikeAttackDamageMultiplier,
+        MaxDashCount,
+        Luck,
+        FixedDamage,
+        SuperArmorDamageMultiplier
     }
 
     //보정 속성과 그 값을 의미하는 구조체

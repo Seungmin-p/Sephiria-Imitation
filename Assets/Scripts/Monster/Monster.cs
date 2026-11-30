@@ -391,7 +391,12 @@ public class Monster : MonoBehaviour, IDamageable
         float finalDamage = CalculateFinalDamage(attackData.damage);
 
         //보호막 적용
-        float healthDamage = ApplyShieldDamage(finalDamage);
+        float previousShield = currentShield;
+        float healthDamage = ApplyShieldDamage(finalDamage, attackData.superArmorDamageMultiplier);
+        float shieldDamage = previousShield - currentShield;
+
+        //고정 피해 적용
+        healthDamage += attackData.fixedDamage;
 
         currentHealth = Mathf.Max(currentHealth - healthDamage, 0f);
 
@@ -403,7 +408,7 @@ public class Monster : MonoBehaviour, IDamageable
             attackData.source);
 
         Debug.Log($"{name} 피해 : {healthDamage}, 현재 HP : {currentHealth}, " +
-                  $"보호막 피해 : {finalDamage - healthDamage}, 현재 보호막 : {currentShield}");
+                  $"보호막 피해 : {shieldDamage}, 현재 보호막 : {currentShield}");
 
         //피격 방향 저장
         hitDirection = attackData.direction;
@@ -423,16 +428,20 @@ public class Monster : MonoBehaviour, IDamageable
     }
     
     //보호막 데미지 처리
-    protected float ApplyShieldDamage(float damage)
+    protected float ApplyShieldDamage(float damage, float superArmorDamageMultiplier)
     {
         if (!HasShield)
             return damage;
 
-        float shieldDamage = Mathf.Min(currentShield, damage * shieldAbsorbRate);
+        //보호막이 실제로 흡수하는 피해량
+        float absorbedDamage = Mathf.Min(currentShield, damage * shieldAbsorbRate);
+
+        //슈퍼 아머 피해량 비율이 적용된 보호막 피해량
+        float shieldDamage = absorbedDamage * Mathf.Max(0f, superArmorDamageMultiplier);
 
         currentShield = Mathf.Max(currentShield - shieldDamage, 0f);
 
-        return damage - shieldDamage;
+        return damage - absorbedDamage;
     }
 
     //방어력 적용 피해랑 계산

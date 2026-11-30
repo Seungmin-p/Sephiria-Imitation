@@ -61,8 +61,10 @@ public class PlayerAttack : MonoBehaviour
     private bool dashAttackMotionEnd;
     private float attackMoveTimer; //공격으로 인해 이동하는 시간
     private bool isHitboxActive; //공격 판정 활성화
+    private float currentAttackSpeed = 1f; //공격에 적용될 공격 속도
 
     private int attackCombo; //콤보 int
+    private bool isAttackHeld; //공격 버튼을 누르고 있는지 체크
 
     // private bool isComboWaiting; //공격 모션 종료 후 콤보 연계 대기 시간
     private bool hasBufferedAttack; //공격 입력 버퍼
@@ -75,11 +77,22 @@ public class PlayerAttack : MonoBehaviour
     public bool StrikeAttackMotionEnd => strikeAttackMotionEnd;
     public bool DashAttackMotionEnd => dashAttackMotionEnd;
     public bool IsThirdCombo => attackCombo == 3;
+    public bool IsAttackHeld => isAttackHeld;
 
     //플레이어 공격 입력 받기
     public void HandleAttackInput(InputAction.CallbackContext context)
     {
+        //공격 버튼을 떼면 연속 공격 해제
+        if (context.canceled)
+        {
+            isAttackHeld = false;
+            return;
+        }
+
         if (!context.performed) return;
+
+        isAttackHeld = true;
+        
         if (player.IsStrikeAttacking || player.IsDashAttacking) return;
 
         //대시중이라면 공격 트리거 활성화(버퍼에 들어가지 않기 위함)
@@ -104,6 +117,16 @@ public class PlayerAttack : MonoBehaviour
             attackDirection = player.LookDirection;
         }
     }
+    
+    //공격 버튼을 누르고 있을 때 추가 공격 요청
+    public void RequestHeldAttack()
+    {
+        //기존 공격 입력이 있다면 우선 처리
+        if (attackActionTrigger || hasBufferedAttack) return;
+
+        attackActionTrigger = true;
+        attackDirection = player.LookDirection;
+    }
 
     //일반 공격 실행
     public void ExecuteAttack()
@@ -122,6 +145,7 @@ public class PlayerAttack : MonoBehaviour
         attackCombo++;
 
         //공격 모션 실행
+        SetupAttackSpeed();
         equipmentAnimator.Play($"SwordAndShield_New_Attack{attackCombo}");
 
         if (attackCombo == 3)
@@ -160,6 +184,7 @@ public class PlayerAttack : MonoBehaviour
         player.ApplyDirection(attackDirection);
 
         //공격 모션 실행
+        SetupAttackSpeed();
         equipmentAnimator.Play("SwordAndShield_Sweep3(Charge)");
 
         attackMoveTimer = attackMoveDuration * 2;
@@ -174,6 +199,7 @@ public class PlayerAttack : MonoBehaviour
         player.ApplyDirection(attackDirection);
 
         //공격 모션 실행
+        SetupAttackSpeed();
         equipmentAnimator.Play("SwordAndShield_New_DashAttack");
 
         attackMoveTimer = attackMoveDuration;
@@ -263,6 +289,14 @@ public class PlayerAttack : MonoBehaviour
 
     }
     
+    //공격에 적용할 공격 속도 설정
+    private void SetupAttackSpeed()
+    {
+        currentAttackSpeed = Mathf.Max(0.01f, player.Stats.AttackSpeed);
+        equipmentAnimator.SetFloat("AttackSpeed", currentAttackSpeed);
+        player.SetAttackAnimationSpeed(currentAttackSpeed);
+    }
+    
     private void OnDrawGizmosSelected()
     {
         if (attackHitbox == null) return;
@@ -297,6 +331,8 @@ public class PlayerAttack : MonoBehaviour
     //공격 이펙트
     private void PlayAttackEffect()
     {
+        //이펙트 또한 공격속도에 따라 속도 조절
+        attackEffectAnimator.speed = currentAttackSpeed;
         attackEffect.localRotation = Quaternion.identity;
 
         if (player.IsStrikeAttacking)
@@ -401,10 +437,13 @@ public class PlayerAttack : MonoBehaviour
 
         float speed = player.IsDashAttacking ? dashAttackMoveSpeed : attackMoveSpeed;
 
-        Vector2 nextVec = attackDirection * (speed * Time.fixedDeltaTime);
+        //공격 속도가 적용된 경과 시간
+        float deltaTime = Mathf.Min(attackMoveTimer, Time.fixedDeltaTime * currentAttackSpeed);
 
+        //공격 이동 속도를 공격속도에 따라서 보정하여, 어떤 공격 속도라고 하던 동일한 이동 거리 유지
+        Vector2 nextVec = attackDirection * (speed * deltaTime);
         rb.MovePosition(rb.position + nextVec);
 
-        attackMoveTimer -= Time.fixedDeltaTime;
+        attackMoveTimer -= deltaTime;
     }
 }

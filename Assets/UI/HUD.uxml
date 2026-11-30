@@ -23,7 +23,7 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="ShortcutArea" picking-mode="Ignore" style="flex-grow: 1; position: absolute; left: 0; bottom: 4px; width: 200px; height: 84px; flex-direction: row;">
-            <ui:VisualElement name="InventoryIcon" style="flex-grow: 0; position: relative; left: auto; bottom: auto; background-image: url(&quot;project://database/Assets/Sprite/UI/HUDInventory.png?fileID=2800000&amp;guid=9623ce0af8df1dd478436ca542a4f054&amp;type=3#HUDInventory&quot;); width: 96px; height: 84px;">
+            <ui:VisualElement name="InventoryIcon" style="flex-grow: 0; position: relative; left: auto; bottom: auto; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/HUDInventory.png?fileID=2800000&amp;guid=9623ce0af8df1dd478436ca542a4f054&amp;type=3#HUDInventory&quot;); width: 96px; height: 84px;">
                 <ui:VisualElement name="InventoryButton" style="flex-grow: 0; position: absolute; bottom: 0; align-self: center; width: 28px; height: 28px; background-image: url(&quot;project://database/Assets/Sprite/UI/Mini_Button_KeyBoard_Small.png?fileID=8173034827499663904&amp;guid=b99490ce7e3573248bacd0ed681123cb&amp;type=3#Mini_Button_KeyBoard_Small_40&quot;);"/>
             </ui:VisualElement>
             <ui:VisualElement name="StatsIcon" style="flex-grow: 0; position: relative; left: auto; bottom: auto; background-image: url(&quot;project://database/Assets/Sprite/UI/HUDStats.png?fileID=2800000&amp;guid=6fe08e4dabc0b4a42945145133e70ecf&amp;type=3#HUDStats&quot;); width: 84px; height: 84px;">

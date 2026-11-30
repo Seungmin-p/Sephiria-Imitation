@@ -61,7 +61,12 @@ namespace MyInventory
 
             //아티팩트 토큰 변환
             if (item is ArtifactItem artifact)
-                return TokenRegex.Replace(description, match => ResolveToken(artifact, match));
+            {
+                var modifiers = GetDisplayModifiers(artifact);
+                string sourceName = $"{artifact.Data.Name} (Lv.{artifact.Level})";
+
+                return TokenRegex.Replace(description, match => ResolveToken(modifiers, match, sourceName, false));
+            }
 
             //포션 토큰 변환
             if (item is PotionItem potion)
@@ -69,25 +74,35 @@ namespace MyInventory
 
             return description;
         }
+        
+        //세트 단계별 효과 설명을 실제 표시 문자열로 변환
+        public string FormatSetStage(ArtifactSetData setData, ArtifactSetStageData stage)
+        {
+            if (setData == null || stage == null) return string.Empty;
+
+            string description = stage.EffectDescription;
+            if (string.IsNullOrEmpty(description)) return string.Empty;
+
+            string sourceName = $"{setData.Name} ({stage.RequiredCount}세트)";
+
+            return TokenRegex.Replace(description, match => ResolveToken(stage.Modifiers, match, sourceName, true));
+        }
 
         //토큰 종류에 따라 변환 처리
-        private string ResolveToken(ArtifactItem artifact, Match match)
+        private string ResolveToken(IReadOnlyList<ArtifactModifierValue> displayModifiers, Match match, string sourceName,  bool isSetText)
         {
             //{} 내부 텍스트만을 따로 가져옴
             string token = match.Groups[1].Value;
-            
-            //현재 상태에 맞는 표시용 효과 데이터 가져오기
-            IReadOnlyList<ArtifactModifierValue> displayModifiers = GetDisplayModifiers(artifact);
 
             //효과가 하나일 때는 값의 타입을 생략할 수 있음
             if (token == "Value")
             {
-                //만약 아티팩트에 효과가 여러개면 오류 출력
+                //만약 효과가 여러개면 오류 출력
                 if (displayModifiers.Count != 1)
-                    return LogTokenError(artifact, match.Value, "Value에 대응하는 효과를 특정할 수 없습니다.");
+                    return LogTokenError(sourceName, match.Value, "Value에 대응하는 효과를 특정할 수 없습니다.");
 
                 //효과가 하나 뿐이라면 해당하는 효과의 값 전달
-                return FormatValue(artifact, displayModifiers[0], match.Value);
+                return FormatValue(displayModifiers[0], match.Value, sourceName, isSetText);
             }
 
             //Value: 를 이용한 명시적 값 타입 반환
@@ -98,29 +113,32 @@ namespace MyInventory
 
                 //뒷 부분의 텍스트가 게임 내 존재하는 효과의 타입인지 확인
                 if (!TryGetModifierType(typeName, out ArtifactModifierType type))
-                    return LogTokenError(artifact, match.Value, "존재하지 않는 효과 타입입니다.");
+                    return LogTokenError(sourceName, match.Value, "존재하지 않는 효과 타입입니다.");
 
-                //뒷 부분의 텍스트가 아티팩트에도 등록된 효과인지 확인
-                if (!TryGetModifier(artifact, type, out ArtifactModifierValue modifier, out string error))
-                    return LogTokenError(artifact, match.Value, error);
+                //뒷 부분의 텍스트가 등록된 효과인지 확인
+                if (!TryGetModifier(displayModifiers, type, out ArtifactModifierValue modifier, out string error))
+                    return LogTokenError(sourceName, match.Value, error);
 
                 //문제 없다면 해당하는 효과의 값 전달
-                return FormatValue(artifact, modifier, match.Value);
+                return FormatValue(modifier, match.Value, sourceName, isSetText);
             }
 
             //==== 일반 효과 토큰 처리 ====
-            
+
             //게임 내 존재하는 효과의 타입인지 확인
             if (!TryGetModifierType(token, out ArtifactModifierType modifierType))
-                return LogTokenError(artifact, match.Value, "등록되지 않은 토큰입니다.");
+                return LogTokenError(sourceName, match.Value, "등록되지 않은 토큰입니다.");
 
-            //아티팩트에 등록된 효과인지 확인
-            if (!TryGetModifier(artifact, modifierType, out _, out string displayError))
-                return LogTokenError(artifact, match.Value, displayError);
+            //등록된 효과인지 확인
+            if (!TryGetModifier(displayModifiers, modifierType, out _, out string displayError))
+                return LogTokenError(sourceName, match.Value, displayError);
 
             //해당 타입을 표기할 이름과 아이콘이 게임에 등록되어 있는지 확인
             if (!_effectDisplays.TryGetValue(modifierType, out EffectDisplayData displayData))
-                return LogTokenError(artifact, match.Value, "효과 표시 정보가 없습니다.");
+                return LogTokenError(sourceName, match.Value, "효과 표시 정보가 없습니다.");
+
+            //세트 효과인 경우 효과 이름만 반환
+            if (isSetText) return displayData.DisplayName ?? string.Empty;
 
             //문제 없다면 변환처리 진행
             return FormatDisplay(displayData);
@@ -132,23 +150,25 @@ namespace MyInventory
             return Enum.TryParse(name, out type) && Enum.IsDefined(typeof(ArtifactModifierType), type);
         }
 
-        //현재 레벨에서 해당 효과의 실제 수치 검색
-        private static bool TryGetModifier(ArtifactItem artifact, ArtifactModifierType type, out ArtifactModifierValue modifier, out string error)
+        //해당 효과의 실제 수치 검색
+        private static bool TryGetModifier(IReadOnlyList<ArtifactModifierValue> displayModifiers, ArtifactModifierType type, out ArtifactModifierValue modifier, out string error)
         {
             modifier = default;
             error = string.Empty;
             bool found = false;
 
-            //특정 효과와 그 효과의 값을 묶어놓은 구조체를 이용해서 아티팩트에 등록되어 있는 상태인지 확인
-            foreach (ArtifactModifierValue value in GetDisplayModifiers(artifact))
+            //특정 효과와 그 효과의 값을 묶어놓은 구조체를 이용해서 등록되어 있는 상태인지 확인
+            for (int i = 0; i < displayModifiers.Count; i++)
             {
+                ArtifactModifierValue value = displayModifiers[i];
+
                 //전달받은 type과 동일한 타입이 존재하는지 확인
                 if (value.Type != type) continue;
 
-                //아티팩트의 현재 레벨에 같은 효과가 여러개 존재하는 경우
+                //같은 효과가 여러개 존재하는 경우
                 if (found)
                 {
-                    error = $"Lv.{artifact.Level}에 {type} 효과가 중복 등록되어 있습니다.";
+                    error = $"{type} 효과가 중복 등록되어 있습니다.";
                     return false;
                 }
 
@@ -158,8 +178,8 @@ namespace MyInventory
             }
 
             if (!found)
-                error = $"Lv.{artifact.Level}에 {type} 효과가 존재하지 않습니다.";
-            
+                error = $"{type} 효과가 존재하지 않습니다.";
+
             return found;
         }
         
@@ -245,12 +265,12 @@ namespace MyInventory
             return result;
         }
 
-        //효과의 수치를 Rich Text로 변환
-        private string FormatValue(ArtifactItem artifact, ArtifactModifierValue modifier, string originalToken)
+        //효과의 수치를 표시 문자열로 변환
+        private string FormatValue(ArtifactModifierValue modifier, string originalToken, string sourceName, bool isSetText)
         {
             //변환할 보정값의 타입이, 게임 내 효과 표시 정보에 존재하는지 확인
             if (!_effectDisplays.TryGetValue(modifier.Type, out EffectDisplayData display))
-                return LogTokenError(artifact, originalToken, "효과 표시 정보가 없습니다.");
+                return LogTokenError(sourceName, originalToken, "효과 표시 정보가 없습니다.");
 
             //값의 타입이 퍼센트면 * 100, 아니라면 있는 그대로 저장
             float value = display.ValueType == EffectValueType.Percentage
@@ -259,7 +279,14 @@ namespace MyInventory
 
             //양수 및 0은 +N, 음수는 -N 형태로 텍스트 확보
             string text = value.ToString("+0.##;-0.##;+0", CultureInfo.InvariantCulture);
-            
+
+            //퍼센트 타입인 경우 % 기호 추가
+            if (display.ValueType == EffectValueType.Percentage)
+                text += "%";
+
+            //세트 효과인 경우 색상 적용 없이 반환
+            if (isSetText) return text;
+
             //값에 따른 색상 적용
             string color = value < 0f ? "FF0000" : "00FF00";
 
@@ -267,11 +294,17 @@ namespace MyInventory
             return $"<color=#{color}>{text}</color>";
         }
 
-        //잘못된 토큰에 대한 로그 출력
+        //잘못된 아이템 토큰에 대한 로그 출력
         private static string LogTokenError(Item item, string token, string reason)
         {
-            //아이템 이름 : 효과명 - 오류 원인
-            Debug.LogError($"[EffectDescriptionFormatter] {item.Data.Name}: {token} - {reason}");
+            return LogTokenError(item.Data.Name, token, reason);
+        }
+
+        //잘못된 토큰에 대한 로그 출력
+        private static string LogTokenError(string sourceName, string token, string reason)
+        {
+            //아이템 또는 세트 이름 : 효과명 - 오류 원인
+            Debug.LogError($"[EffectDescriptionFormatter] {sourceName}: {token} - {reason}");
             return token;
         }
         
