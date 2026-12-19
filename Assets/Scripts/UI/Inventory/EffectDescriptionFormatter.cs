@@ -277,8 +277,10 @@ namespace MyInventory
                 ? modifier.Value * 100f
                 : modifier.Value;
 
-            //양수 및 0은 +N, 음수는 -N 형태로 텍스트 확보
-            string text = value.ToString("+0.##;-0.##;+0", CultureInfo.InvariantCulture);
+            //숫자 타입은 있는 그대로, 나머지는 + 혹은 - 형태로 텍스트 확보
+            string text = display.ValueType == EffectValueType.Number
+                ? value.ToString("0.##", CultureInfo.InvariantCulture)
+                : value.ToString("+0.##;-0.##;+0", CultureInfo.InvariantCulture);
 
             //퍼센트 타입인 경우 % 기호 추가
             if (display.ValueType == EffectValueType.Percentage)

@@ -41,7 +41,17 @@ namespace MyInventory
         MaxDashCount,
         Luck,
         FixedDamage,
-        SuperArmorDamageMultiplier
+        SuperArmorDamageMultiplier,
+        CriticalChancePerTablet,
+        FlameTouch, //잉걸불 2세트 화염 손길
+        FlameTouchCooldownSpeedMultiplier, //화염 손길 쿨타임 가속
+        BurnDamageCoefficient, //화상 기본 피해
+        BurnDamageMultiplier, //화상 피해량 계수
+        BurnAttackSpeedMultiplier, //화상 공격 속도
+        MaxBurnStacksBonus, //최대 화상 중첩 증가량
+        AdditionalBurnStacks, //화상 부여 시 추가 중첩
+        BurningTargetWeaponDamageMultiplier, //화상 대상 무기 피해 계수
+        PhoenixWingTargetCount //봉황의 날개깃 최대 공격 대상 수
     }
 
     //보정 속성과 그 값을 의미하는 구조체
@@ -70,6 +80,9 @@ namespace MyInventory
         [Header("아티팩트 데이터")]
         [SerializeField] private ArtifactSetType _setType;
         [SerializeField] private ArtifactLevelData[] _levels = { new ArtifactLevelData() };
+        
+        [Header("특수 효과 프리팹")]
+        [SerializeField] private ArtifactSpecialEffect _specialEffectPrefab;
 
         [Header("아이템 설명")]
         //메인 설명과 부가 설명
@@ -80,6 +93,7 @@ namespace MyInventory
         public ArtifactSetType SetType => _setType;
         public override string EffectDescription => _effectDescription;
         public override string SubDescription => _subDescription;
+        public ArtifactSpecialEffect SpecialEffectPrefab => _specialEffectPrefab;
 
         //레벨별 보정값 가져오기 (Lv.0 = 배열 첫 번째 항목)
         public IReadOnlyList<ArtifactModifierValue> GetModifiers(int level)

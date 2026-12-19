@@ -19,8 +19,16 @@ MonoBehaviour:
   _iconScale: 0.7
   _setType: 5
   _levels:
-  - _modifiers: []
-  _effectDescription: "\uD654\uC0C1\uC5D0 \uAC78\uB9B0 \uB300\uC0C1\uC5D0\uAC8C \uC8FC\uB294
-    \uBB34\uAE30\uACF5\uACA9 \uD53C\uD574\uB7C9"
+  - _modifiers:
+    - _type: 31
+      _value: 0.05
+  - _modifiers:
+    - _type: 31
+      _value: 0.1
+  - _modifiers:
+    - _type: 31
+      _value: 0.15
+  _specialEffectPrefab: {fileID: 0}
+  _effectDescription: "- {BurningTargetWeaponDamageMultiplier}\uC774 {Value} \uC99D\uAC00"
   _subDescription: "\uB2EC\uC544\uC624\uB978 \uC1E0\uB294 \uC9D1\uAC8C\uB85C \uBD99\uC7A1\uC544
     \uB450\uB4DC\uB824\uC57C \uBAA8\uC591\uC774 \uC7A1\uD78C\uB2E4."

@@ -19,9 +19,20 @@ MonoBehaviour:
   _iconScale: 0.95
   _setType: 2
   _levels:
-  - _modifiers: []
-  _effectDescription: "\uC778\uBCA4\uD1A0\uB9AC \uB0B4 \uC11D\uD310 \uAC1C\uC218\uB9CC\uD07C
-    \uCE58\uBA85\uD0C0 \uD655\uB960 \uC99D\uAC00\n\uD604\uC7AC \uC11D\uD310 \uAC1C\uC218
-    N\uAC1C"
+  - _modifiers:
+    - _type: 23
+      _value: 0.01
+  - _modifiers:
+    - _type: 23
+      _value: 0.015
+  - _modifiers:
+    - _type: 23
+      _value: 0.02
+  - _modifiers:
+    - _type: 23
+      _value: 0.025
+  _effectDescription: "- \uC778\uBCA4\uD1A0\uB9AC \uB0B4 \uC11D\uD310 \uAC1C\uC218\uB9CC\uD07C
+    {CriticalChancePerTablet} {Value}\uC99D\uAC00\n- \uD604\uC7AC \uC11D\uD310 \uAC1C\uC218
+    : [TabletCount]\uAC1C"
   _subDescription: "\uC5B4\uB290 \uB3D9\uBB3C\uC758 \uBE44\uB298\uC778\uC9C0 \uC54C
     \uC218 \uC5C6\uB2E4."

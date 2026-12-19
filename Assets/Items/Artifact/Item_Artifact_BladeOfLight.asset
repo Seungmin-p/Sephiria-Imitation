@@ -43,6 +43,7 @@ MonoBehaviour:
   - _modifiers:
     - _type: 3
       _value: 14
+  _specialEffectPrefab: {fileID: 504562846385766814, guid: 163eebad103fd57459eb1eafaf95ca65, type: 3}
   _effectDescription: '- {PhysicalDamage} {Value}'
   _subDescription: "190\uBC88\uC9F8. \uD615\uCCB4\uB294 \uAC80\uACFC \uD761\uC0AC\uD558\uB2E4.
     \uC5D0\uB108\uC9C0\uB294 \uB300\uCE6D\uC801\uC778 \uD615\uD0DC\uB85C\uB9CC \uB4DC\uB7EC\uB098\uBA70,

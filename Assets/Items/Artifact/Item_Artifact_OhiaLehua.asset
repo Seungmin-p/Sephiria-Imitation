@@ -20,7 +20,8 @@ MonoBehaviour:
   _setType: 5
   _levels:
   - _modifiers: []
+  _specialEffectPrefab: {fileID: 7710512396323984788, guid: a98788be5c2dbbd41af6a8eea1e718bf, type: 3}
   _effectDescription: "\uBB34\uAE30 \uACF5\uACA9\uC73C\uB85C \uD53C\uD574\uB97C \uC8FC\uBA74
-    \uB300\uC0C1\uC5D0\uAC8C N \uD654\uC5FC\uC18D\uC131 \uD53C\uD574\uB97C \uAC00\uD568(\uC7AC\uC0AC\uC6A9
-    \uB300\uAE30\uC2DC\uAC04 2\uCD08)"
+    \uB300\uC0C1\uC5D0\uAC8C \uD654\uC0C1<sprite name=\"FlameDamage\"> \uBD80\uC5EC(\uC7AC\uC0AC\uC6A9
+    \uB300\uAE30\uC2DC\uAC04 5\uCD08)"
   _subDescription: "\uC774 \uAF43\uC744 \uAEBE\uC73C\uBA74 \uBE44\uAC00 \uB0B4\uB9B0\uB2E4."

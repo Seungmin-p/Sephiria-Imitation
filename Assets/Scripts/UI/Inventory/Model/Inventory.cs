@@ -24,6 +24,9 @@ namespace MyInventory
         
         //현재 보유 중인 아티팩트 세트별 개수
         public IReadOnlyDictionary<ArtifactSetType, int> SetCounts => _setCounts;
+        
+        //현재 보유 중인 석판 개수
+        public int TabletCount { get; private set; }
 
         //MVVM 구조를 위한 이벤트
         public event Action<int> OnSlotUpdated; //슬롯 업데이트
@@ -136,16 +139,19 @@ namespace MyInventory
         }
 
         //아이템 사용 메소드 (현재는 포션만 사용 가능)
-        public void Use(int index)
+        public bool Use(int index)
         {
-            if (!IsValidIndex(index)) return;
+            if (!IsValidIndex(index)) return false;
 
             //포션인 경우
-            if (_items[index] is PotionItem uItem)
+            if (_items[index] is PotionItem uItem && uItem.Use())
             {
                 //아이템 사용, 슬롯 업데이트
-                if (uItem.Use()) UpdateSlot(index);
+                UpdateSlot(index);
+                return true;
             }
+
+            return false;
         }
 
         //인덱스 범위에 문제가 없는지 확인
@@ -172,11 +178,16 @@ namespace MyInventory
         {
             //기존 슬롯 보정값 초기화
             Array.Clear(_slotLevelChanges, 0, _slotLevelChanges.Length);
+            
+            //기존 석판 개수 초기화
+            TabletCount = 0;
 
             //인벤토리 내 모든 석판 확인
             for (int i = 0; i < Capacity; i++)
             {
                 if (_items[i] is not TabletItem tablet) continue;
+                
+                TabletCount++;
 
                 //석판이 위치한 슬롯의 좌표
                 int x = i % ColumnCount;
@@ -206,6 +217,33 @@ namespace MyInventory
 
                     //해당 슬롯에 레벨 보정값 합산
                     _slotLevelChanges[targetIndex] += modifier.LevelChange;
+                    
+                    //끝까지 적용되는 효과가 아니라면 종료
+                    if (!modifier.ExtendToEdge) continue;
+                    
+                    //상하좌우 방향으로만 끝까지 효과 적용 가능
+                    if (!((offset.x == 0 && offset.y != 0) || (offset.x != 0 && offset.y == 0))) continue;
+                    
+                    //효과 확장 방향
+                    int stepX = Math.Sign(offset.x);
+                    int stepY = -Math.Sign(offset.y);
+                    
+                    //인벤토리 끝까지 효과 적용
+                    while (true)
+                    {
+                        targetX += stepX;
+                        targetY += stepY;
+
+                        if (targetX < 0 || targetX >= ColumnCount || targetY < 0)
+                            break;
+
+                        targetIndex = targetY * ColumnCount + targetX;
+
+                        if (!IsValidIndex(targetIndex))
+                            break;
+
+                        _slotLevelChanges[targetIndex] += modifier.LevelChange;
+                    }
                 }
             }
 
@@ -278,6 +316,35 @@ namespace MyInventory
 
             //회전된 효과 범위에 따른 레벨 재계산
             RecalculateLevelsAndNotifySlots(index);
+        }
+        
+        //사용 가능한 포션 슬롯 검색
+        public int FindPotionIndex(PotionItemData potionData = null)
+        {
+            for (int i = 0; i < Capacity; i++)
+            {
+                if (_items[i] is not PotionItem potion || potion.IsEmpty)
+                    continue;
+
+                if (potionData == null || potion.PotionData == potionData)
+                    return i;
+            }
+
+            return -1;
+        }
+        
+        //인벤토리 내 전체 포션 수량 반환
+        public int GetPotionCount()
+        {
+            int count = 0;
+
+            for (int i = 0; i < Capacity; i++)
+            {
+                if (_items[i] is PotionItem potion)
+                    count += potion.Count;
+            }
+
+            return count;
         }
         
         //뷰 모델에서 호출할 데이터 조회용 메소드들

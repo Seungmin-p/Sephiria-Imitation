@@ -10,7 +10,8 @@ public class CombatFeedbackManager : MonoBehaviour
         Guard,
         PerfectGuard,
         GuardBreak,
-        PlayerDeath
+        PlayerDeath,
+        BurnApplied
     }
     
     [System.Serializable]
@@ -60,12 +61,14 @@ public class CombatFeedbackManager : MonoBehaviour
     {
         AttackHitbox.OnDamageResolved += ShowDamage;
         PlayerDeath.OnDeathStarted += ShowPlayerDeathEffect;
+        MonsterStatusEffect.OnBurnApplied += ShowBurnAppliedEffect;
     }
 
     private void OnDisable()
     {
         AttackHitbox.OnDamageResolved -= ShowDamage;
         PlayerDeath.OnDeathStarted -= ShowPlayerDeathEffect;
+        MonsterStatusEffect.OnBurnApplied -= ShowBurnAppliedEffect;
     }
 
     //데미지 폰트 표시
@@ -143,6 +146,12 @@ public class CombatFeedbackManager : MonoBehaviour
         SpawnEffect(EffectType.PlayerDeath, worldPosition, hitDirection);
     }
     
+    //화상 부여 이펙트 출력
+    private void ShowBurnAppliedEffect(Vector2 hitPosition)
+    {
+        SpawnEffect(EffectType.BurnApplied, hitPosition, Vector2.down);
+    }
+    
     //지정한 위치에 이펙트 생성
     private void SpawnEffect(EffectType type, Vector2 worldPosition, Vector2 hitDirection)
     {
@@ -163,6 +172,7 @@ public class CombatFeedbackManager : MonoBehaviour
             rotation = Quaternion.Euler(0f, 0f, angle + effect.angleOffset);
         }
 
+        Debug.Log($"이펙트 생성: {type}, 프리팹: {effect.prefab}");
         Instantiate(effect.prefab, effectPosition, rotation);
     }
     
@@ -177,7 +187,7 @@ public class CombatFeedbackManager : MonoBehaviour
 
         damageText.style.color = result.element switch
         {
-            ElementType.Fire => new Color(1f, 150f / 255f, 40f / 255f),
+            ElementType.Fire => new Color(1f, 220f / 255f, 40f / 255f),
             ElementType.Ice => new Color(100f / 255f, 210f / 255f, 1f),
             ElementType.Electric => new Color(1f, 225f / 255f, 40f / 255f),
             _ => Color.white

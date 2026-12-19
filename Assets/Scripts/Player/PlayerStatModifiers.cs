@@ -37,4 +37,14 @@ public struct PlayerStatModifiers
     
     //기타 능력치
     public float Luck;
+    
+    //화상 관련 능력치
+    public float FlameTouch;
+    public float FlameTouchCooldownSpeedMultiplier;
+    public float BurnDamageCoefficient;
+    public float BurnDamageMultiplier;
+    public float BurnAttackSpeedMultiplier;
+    public float MaxBurnStacksBonus;
+    public float AdditionalBurnStacks;
+    public float BurningTargetWeaponDamageMultiplier;
 }

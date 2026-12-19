@@ -19,7 +19,25 @@ MonoBehaviour:
   _iconScale: 0.7
   _setType: 5
   _levels:
-  - _modifiers: []
-  _effectDescription: "\uD654\uC0C1 \uC911\uCCA9\n\uD654\uC0C1 \uBD80\uC5EC"
+  - _modifiers:
+    - _type: 29
+      _value: 0
+  - _modifiers:
+    - _type: 29
+      _value: 1
+  - _modifiers:
+    - _type: 29
+      _value: 1
+  - _modifiers:
+    - _type: 29
+      _value: 2
+  - _modifiers:
+    - _type: 29
+      _value: 3
+  - _modifiers:
+    - _type: 29
+      _value: 4
+  _specialEffectPrefab: {fileID: 0}
+  _effectDescription: '- {MaxBurnStacksBonus} {Value}'
   _subDescription: "\uC2A4\uC2A4\uB85C \uBC1C\uD654\uD558\uB294 \uB2A5\uB825\uC744
     \uAC16\uCD98 \uBC8C\uB808. \uC870\uB828\uC774 \uAC00\uB2A5\uD558\uB2E4."

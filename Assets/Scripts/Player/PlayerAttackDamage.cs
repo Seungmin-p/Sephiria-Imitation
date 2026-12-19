@@ -21,7 +21,10 @@ public class PlayerAttackDamage : MonoBehaviour
         if (isCritical)
             damage += (damage * player.Stats.CriticalDamage);
 
-        return new AttackData(damage, attackDirection, isCritical, ElementType.Physical, DamageSource.Player, player.Stats.FixedDamage, player.Stats.SuperArmorDamageMultiplier);
+        return new AttackData(damage, attackDirection, isCritical, 
+            ElementType.Physical, DamageSource.Player, player.Stats.FixedDamage, 
+            player.Stats.SuperArmorDamageMultiplier, DamageOrigin.Weapon,
+            player.Stats.BurningTargetWeaponDamageMultiplier);
     }
 
     //물리 기반 데미지 공식

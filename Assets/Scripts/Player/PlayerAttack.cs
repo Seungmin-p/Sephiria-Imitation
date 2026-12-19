@@ -133,6 +133,10 @@ public class PlayerAttack : MonoBehaviour
     {
         //공격이 실행되면 공격 트리거 비활성화
         attackActionTrigger = false;
+        
+        //이전 공격 모션 종료 정보 초기화
+        attackMotionEnd = false;
+        attackWaitMotionEnd = false;
 
         //공격 시작
         AttackStart();

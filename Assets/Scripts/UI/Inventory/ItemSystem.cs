@@ -28,6 +28,9 @@ namespace MyInventory
         [Header("포션 효과 표시 정보")]
         [SerializeField] PotionEffectDisplayData[] _potionEffectDisplays;
         
+        [Header("포션 사용")]
+        [SerializeField] private PlayerPotion _playerPotion;
+        
         //인벤토리 모델
         private Inventory _inventoryModel;
         
@@ -92,12 +95,21 @@ namespace MyInventory
             _inventoryView.ToggleWindow();
         }
         
-        //R키 입력 시 석판 회전
-        public void OnRotateTablet(InputAction.CallbackContext context)
+        //R키 입력 시 석판 회전 또는 포션 사용
+        public void OnButtonR(InputAction.CallbackContext context)
         {
             if (!context.performed) return;
+            if (_inventoryView == null) return;
 
-            _inventoryView?.RotateCurrentTablet();
+            //인벤토리가 열려 있다면 석판 회전
+            if (_inventoryView.IsOpen)
+            {
+                _inventoryView.RotateCurrentTablet();
+                return;
+            }
+
+            //인벤토리가 닫혀 있다면 포션 사용
+            _playerPotion?.TryStartDrink(_inventoryModel);
         }
         
         //특정 세트의 데이터 반환

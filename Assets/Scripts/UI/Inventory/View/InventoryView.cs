@@ -12,6 +12,7 @@ namespace MyInventory
         [SerializeField] VisualTreeAsset _slotTemplate;
         [SerializeField] VisualTreeAsset _tooltipTemplate; 
         [SerializeField] VisualTreeAsset _tabletCellTemplate;
+        [SerializeField] VisualTreeAsset _tabletExtendTipTemplate;
 
         [Header("UI 커서")]
         [SerializeField] MouseCursor _mouseCursor;
@@ -42,6 +43,9 @@ namespace MyInventory
         
         //현재 드래그 중인 아이템의 원래 슬롯 인덱스
         private int _movingSlotIndex = -1;
+        
+        //인벤토리 오픈 상태 확인
+        public bool IsOpen => _inventoryWindow != null && _inventoryWindow.style.display == DisplayStyle.Flex;
 
         //바인딩처리
         public void Bind(InventoryViewModel viewModel, ArtifactSetData[] artifactSets, EffectDisplayData[] effectDisplays, PotionEffectDisplayData[] potionEffectDisplays)
@@ -66,7 +70,7 @@ namespace MyInventory
 
             //아이템 설명(툴팁) 팝업 초기화
             if (InstantiateAndAttach(_tooltipTemplate) is VisualElement tooltipRoot)
-                _tooltipView = new InventoryTooltipView(tooltipRoot, _tabletCellTemplate, _viewModel, artifactSets, effectDisplays, potionEffectDisplays);
+                _tooltipView = new InventoryTooltipView(tooltipRoot, _tabletCellTemplate, _tabletExtendTipTemplate, _viewModel, artifactSets, effectDisplays, potionEffectDisplays);
             
             //슬롯 및 UI 이벤트 설정
             GenerateSlotsUI();

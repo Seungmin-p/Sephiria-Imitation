@@ -19,9 +19,26 @@ MonoBehaviour:
   _iconScale: 0.8
   _setType: 5
   _levels:
-  - _modifiers: []
-  _effectDescription: "\uD654\uC0C1 \uBD80\uC5EC\uC6A9 \uD22C\uC0AC\uCCB4 \uAE43\uD138
-    \uAD6C\uD604 \uD544\uC694"
+  - _modifiers:
+    - _type: 32
+      _value: 1
+    - _type: 4
+      _value: 2
+  - _modifiers:
+    - _type: 32
+      _value: 2
+    - _type: 4
+      _value: 3
+  - _modifiers:
+    - _type: 32
+      _value: 3
+    - _type: 4
+      _value: 5
+  _specialEffectPrefab: {fileID: 9014124074888885981, guid: 708f53e4140962542b8611a1a515c3e0, type: 3}
+  _effectDescription: "- {PhoenixWingTargetCount} {Value:PhoenixWingTargetCount}\uBA85\uC758
+    \uC801\uC5D0\uAC8C \uB0A0\uC544\uAC00 \uD654\uC0C1<sprite name=\"FlameDamage\">\uC744
+    \uBD80\uC5EC\uD558\uB294 \uAE43\uD138 \uC18C\uD658 (\uC7AC\uC0AC\uC6A9 \uB300\uAE30\uC2DC\uAC04
+    3.5\uCD08)\n- {FlameDamage} {Value:FlameDamage}"
   _subDescription: "\uD0D1 \uBC16\uC5D0 \uC138\uC0C1\uC774 \uC788\uB358 \uC2DC\uC808\uC5D0\uB3C4
     \uD2B9\uBCC4\uD588\uB358 \uB3D9\uBB3C\uC758 \uAE43\uD138. \uC5F4\uAE30\uAC00
     \uC0AC\uB77C\uC9C0\uC9C0 \uC54A\uB294\uB2E4."

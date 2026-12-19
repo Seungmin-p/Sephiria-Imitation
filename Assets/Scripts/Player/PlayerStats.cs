@@ -3,7 +3,7 @@ using UnityEngine;
 using Unity.Properties;
 using UnityEngine.UIElements;
 
-public class PlayerStats : MonoBehaviour, INotifyBindablePropertyChanged
+public class PlayerStats : MonoBehaviour, INotifyBindablePropertyChanged, IReadOnlyPlayerStats
 {
     [Header("기본 능력치")]
     [SerializeField] private float maxHealth = 100; //HP
@@ -12,9 +12,9 @@ public class PlayerStats : MonoBehaviour, INotifyBindablePropertyChanged
 
     [Header("공격 능력치")]
     [SerializeField] private float physicalDamage = 20; //공격력
-    [SerializeField] private float flameDamage; //불 속성 공격력
-    [SerializeField] private float iceDamage; //얼음 속성 공격력
-    [SerializeField] private float lightningDamage; //전기 속성 공격력
+    [SerializeField] private float flameDamage = 20; //불 속성 공격력
+    [SerializeField] private float iceDamage = 20; //얼음 속성 공격력
+    [SerializeField] private float lightningDamage = 20; //전기 속성 공격력
     [SerializeField] private float fixedDamage; //고정 피해
 
     [Header("방어 능력치")]
@@ -40,6 +40,13 @@ public class PlayerStats : MonoBehaviour, INotifyBindablePropertyChanged
     [SerializeField] private float dashAttackDamageMultiplier = 1f; //대시 공격 피해량 비율
     [SerializeField] private float strikeAttackDamageMultiplier = 1f; //특수 공격 피해량 비율
     [SerializeField] private float superArmorDamageMultiplier = 1f; //슈퍼 아머 피해량 비율
+    
+    [Header("화상 관련 능력치")]
+    //화염 손길 쿨타임, 속성 대비 화상 피해 계수, 화상 공격 속도, 최대 화상 스택 
+    [SerializeField] private float flameTouchCooldownSpeedMultiplier = 1f;
+    [SerializeField] private float burnDamageCoefficient = 0.18f;
+    [SerializeField] private float burnAttackSpeedMultiplier = 1f;
+    [SerializeField] private int maxBurnStacks = 2;
     
     [Header("기타 능력치")]
     [SerializeField] private int luck; //행운
@@ -79,7 +86,7 @@ public class PlayerStats : MonoBehaviour, INotifyBindablePropertyChanged
 
     //크리티컬
     public float CriticalChance => criticalChance + artifactModifiers.CriticalChance;
-    [CreateProperty] public string UICriticalChance => $"{Mathf.RoundToInt(CriticalChance * 100f)}%";
+    [CreateProperty] public string UICriticalChance => $"{CriticalChance * 100f:0.##}%";
 
     public float CriticalDamage => criticalDamage + artifactModifiers.CriticalDamage;
     [CreateProperty] public string UICriticalDamage => $"{Mathf.RoundToInt(CriticalDamage * 100f)}%";
@@ -115,6 +122,16 @@ public class PlayerStats : MonoBehaviour, INotifyBindablePropertyChanged
     
     //슈퍼 아머 피해량
     public float SuperArmorDamageMultiplier => superArmorDamageMultiplier + artifactModifiers.SuperArmorDamageMultiplier;
+    
+    //화상 관련 능력치
+    public bool HasFlameTouch => artifactModifiers.FlameTouch > 0f;
+    public float FlameTouchCooldownSpeedMultiplier => flameTouchCooldownSpeedMultiplier + artifactModifiers.FlameTouchCooldownSpeedMultiplier;
+    public float BurnDamageCoefficient => burnDamageCoefficient + artifactModifiers.BurnDamageCoefficient;
+    public float BurnDamageMultiplier => 1f + artifactModifiers.BurnDamageMultiplier;
+    public float BurnAttackSpeedMultiplier => burnAttackSpeedMultiplier + artifactModifiers.BurnAttackSpeedMultiplier;
+    public int MaxBurnStacks => Mathf.Max(1, Mathf.RoundToInt(maxBurnStacks + artifactModifiers.MaxBurnStacksBonus));
+    public int AdditionalBurnStacks => Mathf.Max(0, Mathf.RoundToInt(artifactModifiers.AdditionalBurnStacks));
+    public float BurningTargetWeaponDamageMultiplier => 1f + artifactModifiers.BurningTargetWeaponDamageMultiplier;
     
     //행운
     [CreateProperty] public int Luck => Mathf.RoundToInt(luck + artifactModifiers.Luck);

@@ -258,7 +258,7 @@ public class GodfatherMole : Monster
         if (spriteRenderer.flipX == faceLeft) return;
 
         spriteRenderer.flipX = faceLeft;
-        if (shadow != null) shadow.FlipXPosition();
+        FlipShadowAndUI();
     }
     
     //===================== 기즈모 =====================

@@ -18,16 +18,10 @@ MonoBehaviour:
   _rarity: 2
   _iconScale: 0.8
   _modifiers:
-  - _offset: {x: -3, y: 0}
-    _levelChange: 1
-  - _offset: {x: -2, y: 0}
-    _levelChange: 1
   - _offset: {x: -1, y: 0}
     _levelChange: 1
+    _extendToEdge: 1
   - _offset: {x: 1, y: 0}
     _levelChange: 1
-  - _offset: {x: 2, y: 0}
-    _levelChange: 1
-  - _offset: {x: 3, y: 0}
-    _levelChange: 1
+    _extendToEdge: 1
   _cannotRotate: 1

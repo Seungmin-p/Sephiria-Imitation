@@ -19,6 +19,21 @@ MonoBehaviour:
   _iconScale: 0.8
   _setType: 5
   _levels:
-  - _modifiers: []
-  _effectDescription: "- {\uD654\uC0C1} \uD53C\uD574\uB7C9 {Value}"
+  - _modifiers:
+    - _type: 27
+      _value: 0.2
+  - _modifiers:
+    - _type: 27
+      _value: 0.4
+  - _modifiers:
+    - _type: 27
+      _value: 0.6
+  - _modifiers:
+    - _type: 27
+      _value: 0.8
+  - _modifiers:
+    - _type: 27
+      _value: 1
+  _specialEffectPrefab: {fileID: 0}
+  _effectDescription: '- {BurnDamageMultiplier} {Value}'
   _subDescription: "\uD558\uB098\uC758 \uC785\uAD6C. \uADF8\uB9AC\uACE0 \uCD9C\uAD6C."

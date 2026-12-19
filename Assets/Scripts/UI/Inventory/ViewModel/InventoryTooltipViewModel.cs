@@ -165,6 +165,10 @@ namespace MyInventory
             //아이템 표기 정보 데이터에 아이템을 전달하면서, 깔끔하게 변환된 아이템의 표기 정보를 가져옴
             _effectDescriptionText = _effectFormatter.Format(item);
             
+            //석판 개수 전용 변환처리
+            //추후 커스텀 텍스트 변환이 더 발생하면 구조적으로 변경할 예정
+            _effectDescriptionText = _effectDescriptionText.Replace("[TabletCount]", _inventoryViewModel.TabletCount.ToString());
+            
             //아티팩트 세트 효과 설명 생성
             _artifactSetEffectDescriptionText = BuildArtifactSetEffectDescription();
         }

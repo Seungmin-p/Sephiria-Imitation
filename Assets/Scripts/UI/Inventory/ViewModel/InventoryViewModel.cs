@@ -20,6 +20,9 @@ namespace MyInventory
         //특정 세트에 해당하는 아티팩트 보유 개수
         public int GetSetCount(ArtifactSetType setType) { return _model?.GetSetCount(setType) ?? 0; }
         
+        //인벤토리 내 석판 개수
+        public int TabletCount => _model?.TabletCount ?? 0;
+        
         //뷰 영역에서 슬롯을 안전하게 다룰 수 있도록 List 대신 ReadOnlyCollection 사용
         public ReadOnlyCollection<ItemSlotViewModel> Slots { get; }
 

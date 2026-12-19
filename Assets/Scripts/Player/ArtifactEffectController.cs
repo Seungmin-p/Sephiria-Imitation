@@ -107,7 +107,8 @@ public class ArtifactEffectController : MonoBehaviour
                 //치명타 능력치
                 case ArtifactModifierType.CriticalChance: modifiers.CriticalChance += modifier.Value; break;
                 case ArtifactModifierType.CriticalDamage: modifiers.CriticalDamage += modifier.Value; break;
-
+                case ArtifactModifierType.CriticalChancePerTablet: modifiers.CriticalChance += modifier.Value * _inventory.TabletCount; break;
+                
                 //행동 능력치
                 case ArtifactModifierType.AttackSpeedMultiplier: modifiers.AttackSpeedMultiplier += modifier.Value; break;
                 case ArtifactModifierType.MoveSpeedMultiplier: modifiers.MoveSpeedMultiplier += modifier.Value; break;
@@ -121,8 +122,21 @@ public class ArtifactEffectController : MonoBehaviour
                 case ArtifactModifierType.StrikeAttackDamageMultiplier: modifiers.StrikeAttackDamageMultiplier += modifier.Value; break;
                 case ArtifactModifierType.SuperArmorDamageMultiplier: modifiers.SuperArmorDamageMultiplier += modifier.Value; break;
                 
+                //화상 관련 능력치
+                case ArtifactModifierType.FlameTouch: modifiers.FlameTouch += modifier.Value; break;
+                case ArtifactModifierType.FlameTouchCooldownSpeedMultiplier: modifiers.FlameTouchCooldownSpeedMultiplier += modifier.Value; break;
+                case ArtifactModifierType.BurnDamageCoefficient: modifiers.BurnDamageCoefficient += modifier.Value; break;
+                case ArtifactModifierType.BurnDamageMultiplier: modifiers.BurnDamageMultiplier += modifier.Value; break;
+                case ArtifactModifierType.BurnAttackSpeedMultiplier: modifiers.BurnAttackSpeedMultiplier += modifier.Value; break;
+                case ArtifactModifierType.MaxBurnStacksBonus: modifiers.MaxBurnStacksBonus += modifier.Value; break;
+                case ArtifactModifierType.AdditionalBurnStacks: modifiers.AdditionalBurnStacks += modifier.Value; break;
+                case ArtifactModifierType.BurningTargetWeaponDamageMultiplier: modifiers.BurningTargetWeaponDamageMultiplier += modifier.Value; break;
+                
                 //기타 능력치
                 case ArtifactModifierType.Luck: modifiers.Luck += modifier.Value; break;
+                
+                //특수 효과 전용 능력치
+                case ArtifactModifierType.PhoenixWingTargetCount: break;
 
                 default: Debug.LogWarning($"[ArtifactEffectController] 미구현 효과: {modifier.Type}"); break;
             }

@@ -17,8 +17,8 @@ namespace FSM.PlayerStates
         {
             CheckTransitions();
 
-            // 3타 공격 모션이 종료됐다면 공격 데이터 초기화
-            if (owner.AttackMotionEnd && owner.IsThirdCombo)
+            //추가 공격이 없어서 공격이 종료됐다면 공격 데이터 초기화
+            if (CheckTransitions() && stateMachine.CurrentState is PlayerNoneState)
                 owner.ExecuteAttackEnd();
         }
 

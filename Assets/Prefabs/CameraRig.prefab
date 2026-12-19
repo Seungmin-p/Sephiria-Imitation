@@ -136,7 +136,7 @@ MonoBehaviour:
       Offset: {x: 0, y: 0}
   CenterOnActivate: 1
   TargetOffset: {x: 0, y: 0, z: 0}
-  Damping: {x: 0, y: 0, z: 0}
+  Damping: {x: 0.7, y: 0.7, z: 0}
   Lookahead:
     Enabled: 0
     Time: 0
@@ -243,6 +243,10 @@ PrefabInstance:
     - target: {fileID: 3030281073698669446, guid: 2792e70fb26f69b4a88edacb84ca4f99, type: 3}
       propertyPath: m_BackGroundColor.r
       value: 0.5294118
+      objectReference: {fileID: 0}
+    - target: {fileID: 4273729490045702231, guid: 2792e70fb26f69b4a88edacb84ca4f99, type: 3}
+      propertyPath: UpdateMethod
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4273729490045702231, guid: 2792e70fb26f69b4a88edacb84ca4f99, type: 3}
       propertyPath: DefaultBlend.Time

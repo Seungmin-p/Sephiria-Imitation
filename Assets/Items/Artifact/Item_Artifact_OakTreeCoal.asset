@@ -19,6 +19,21 @@ MonoBehaviour:
   _iconScale: 0.7
   _setType: 5
   _levels:
-  - _modifiers: []
-  _effectDescription: "\uD654\uC0C1 \uACF5\uACA9\uC18D\uB3C4"
+  - _modifiers:
+    - _type: 28
+      _value: 0.1
+  - _modifiers:
+    - _type: 28
+      _value: 0.2
+  - _modifiers:
+    - _type: 28
+      _value: 0.3
+  - _modifiers:
+    - _type: 28
+      _value: 0.4
+  - _modifiers:
+    - _type: 28
+      _value: 0.5
+  _specialEffectPrefab: {fileID: 0}
+  _effectDescription: '- {BurnAttackSpeedMultiplier} {Value}'
   _subDescription: "\uB098\uBB34\uB294 \uC5F0\uB8CC\uB85C, \uC78E\uC740 \uAE54\uCC3D\uC73C\uB85C."

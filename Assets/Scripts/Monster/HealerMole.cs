@@ -65,8 +65,7 @@ public class HealerMole : Monster
 
         spriteRenderer.flipX = shouldFlip;
 
-        if (shadow != null)
-            shadow.FlipXPosition();
+        FlipShadowAndUI();
     }
     
     //힐 가능 여부

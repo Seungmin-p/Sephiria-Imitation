@@ -19,6 +19,51 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 4524035573835104467
+      type: {class: UserBlockNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
+      data:
+        m_Guid:
+          m_Value0: 12048270573457137580
+          m_Value1: 4465557034132584878
+        m_HashGuid:
+          serializedVersion: 2
+          Hash: ac5fb488400e34a7ae39b88776d8f83d
+        m_Version: 2
+        m_Position: {x: 0, y: 0}
+        m_Title: UserBlockNodeModelImp
+        m_Tooltip: 
+        m_NodePreviewModel:
+          rid: -2
+        m_State: 0
+        m_InputConstantsById:
+          m_KeyList:
+          - __option_AttackWaitMotionEnd
+          m_ValueList:
+          - rid: 4524035573835104468
+        m_InputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_OutputPortInfos:
+          expandedPortsById:
+            m_KeyList: []
+            m_ValueList: 
+        m_Collapsed: 0
+        m_CurrentModeIndex: 0
+        m_ElementColor:
+          m_Color: {r: 0, g: 0, b: 0, a: 0}
+          m_HasUserColor: 0
+        m_ContextNodeModel:
+          rid: 8480566359942234422
+        m_Node:
+          rid: 4524035573835104469
+    - rid: 4524035573835104468
+      type: {class: 'Constant`1[[System.Boolean, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
+      data:
+        m_Value: 1
+    - rid: 4524035573835104469
+      type: {class: AttackWaitMotionEndCheck, ns: FSMGraph, asm: Assembly-CSharp-Editor}
+      data: 
     - rid: 8480566359942234337
       type: {class: GraphModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
       data:
@@ -91,7 +136,7 @@ MonoBehaviour:
           serializedVersion: 2
           x: 139
           y: -708
-          width: 2117
+          width: 2144
           height: 2523
         m_GraphElementMetaData:
         - m_Guid:
@@ -627,7 +672,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: 9d37b58e6c00446bf31db894d5a4d5db
         m_Version: 2
-        m_Position: {x: 1056.5554, y: -182.3222}
+        m_Position: {x: 1084.3121, y: -223.95729}
         m_Title: 
         m_Tooltip: 
         m_NodePreviewModel:
@@ -845,7 +890,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: 656c7b457ec2aed94f98f0929d5ffdeb
         m_Version: 2
-        m_Position: {x: 1080.517, y: 1214.8707}
+        m_Position: {x: 1080.517, y: 1216.3916}
         m_Title: StateNode
         m_Tooltip: 
         m_NodePreviewModel:
@@ -1714,7 +1759,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: 45e0f8a06cf106c6150ccd52830ccf69
         m_Version: 2
-        m_Position: {x: 1878.3536, y: 44.597595}
+        m_Position: {x: 1825.1533, y: 76.980446}
         m_Title: 
         m_Tooltip: 
         m_NodePreviewModel:
@@ -2007,7 +2052,7 @@ MonoBehaviour:
           serializedVersion: 2
           Hash: c0a79fd1074eeda7f8b8e84578d0a4cc
         m_Version: 2
-        m_Position: {x: 2051.9858, y: -676.9353}
+        m_Position: {x: 2064.222, y: -640.227}
         m_Title: 
         m_Tooltip: 
         m_NodePreviewModel:
@@ -2030,60 +2075,15 @@ MonoBehaviour:
           m_Color: {r: 0, g: 0, b: 0, a: 0}
           m_HasUserColor: 0
         m_Blocks:
-        - rid: 8480566359942234424
+        - rid: 4524035573835104467
         m_BlockGuids:
         - serializedVersion: 2
-          Hash: 5eac41d8454945d69207a8f4957b1c51
+          Hash: ac5fb488400e34a7ae39b88776d8f83d
         m_Subtitle: 
         m_Node:
           rid: 8480566359942234423
     - rid: 8480566359942234423
       type: {class: FSMContextNode, ns: FSMGraph, asm: Assembly-CSharp-Editor}
-      data: 
-    - rid: 8480566359942234424
-      type: {class: UserBlockNodeModelImp, ns: Unity.GraphToolkit.Editor.Implementation, asm: Unity.GraphToolkit.Editor}
-      data:
-        m_Guid:
-          m_Value0: 15439827461839367262
-          m_Value1: 5844682300405057426
-        m_HashGuid:
-          serializedVersion: 2
-          Hash: 5eac41d8454945d69207a8f4957b1c51
-        m_Version: 2
-        m_Position: {x: 0, y: 0}
-        m_Title: UserBlockNodeModelImp
-        m_Tooltip: 
-        m_NodePreviewModel:
-          rid: -2
-        m_State: 0
-        m_InputConstantsById:
-          m_KeyList:
-          - __option_AttackMotionEnd
-          m_ValueList:
-          - rid: 8480566359942234425
-        m_InputPortInfos:
-          expandedPortsById:
-            m_KeyList: []
-            m_ValueList: 
-        m_OutputPortInfos:
-          expandedPortsById:
-            m_KeyList: []
-            m_ValueList: 
-        m_Collapsed: 0
-        m_CurrentModeIndex: 0
-        m_ElementColor:
-          m_Color: {r: 0, g: 0, b: 0, a: 0}
-          m_HasUserColor: 0
-        m_ContextNodeModel:
-          rid: 8480566359942234422
-        m_Node:
-          rid: 8480566359942234426
-    - rid: 8480566359942234425
-      type: {class: 'Constant`1[[System.Boolean, mscorlib]]', ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}
-      data:
-        m_Value: 1
-    - rid: 8480566359942234426
-      type: {class: AttackMotionEndCheck, ns: FSMGraph, asm: Assembly-CSharp-Editor}
       data: 
     - rid: 8480566359942234427
       type: {class: WireModel, ns: Unity.GraphToolkit.Editor, asm: Unity.GraphToolkit.Internal.Editor}

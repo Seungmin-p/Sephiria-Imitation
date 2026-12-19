@@ -1,5 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/USS/InventoryTooltip.uss?fileID=7433441132597879392&amp;guid=5c4209d83940c21468ad16062b044458&amp;type=3#InventoryTooltip"/>
+    <Style src="project://database/Assets/UI/USS/InventoryTooltip.uss?fileID=7433441132597879392&amp;guid=5c4209d83940c21468ad16062b044458&amp;type=3"/>
     <ui:VisualElement name="InventoryTooltip" style="width: 530px; flex-direction: column; position: absolute; top: 50%; left: 85%; translate: -50% 0%; height: auto;">
         <ui:VisualElement name="ArtifactTooltip" style="flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/ArtifactTooltip_Base.png?fileID=21300000&amp;guid=bcff45629aab7764eb7aa8cbe1c93261&amp;type=3#ArtifactTooltip_Base&quot;); -unity-background-scale-mode: stretch-to-fill; height: auto; flex-grow: 0; display: none; margin-bottom: 15px;">
             <ui:VisualElement name="ArtifactHeader" style="flex-direction: row; min-height: 110px; height: 134px; position: relative; width: 100%; flex-shrink: 0;">
@@ -141,7 +141,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="TabletTooltip" style="display: none; flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base.png?fileID=21300000&amp;guid=5d9edc8eca67220459be3aa7ab3421cc&amp;type=3#StoneTabletTooltip_Base&quot;);">
+        <ui:VisualElement name="TabletTooltip" style="display: flex; flex-direction: column; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base.png?fileID=21300000&amp;guid=5d9edc8eca67220459be3aa7ab3421cc&amp;type=3#StoneTabletTooltip_Base&quot;);">
             <ui:VisualElement name="TabletHeader" style="flex-direction: row; width: 100%; height: 134px;">
                 <ui:VisualElement name="TabletHeaderLeft" style="flex-grow: 1; position: absolute; top: 0; left: 0; bottom: 0; right: 128px;">
                     <ui:VisualElement name="TabletHeaderInfo" style="flex-grow: 1; justify-content: center; align-items: center; padding-left: 37px; padding-top: 35px; padding-bottom: 30px; padding-right: 13px;">
@@ -168,11 +168,11 @@
                     <ui:VisualElement name="TabletBodyVisual" style="flex-grow: 0; position: relative; width: auto; right: auto; left: auto; margin-bottom: 5px;">
                         <ui:VisualElement name="Top" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base%205.png?fileID=-4172109237505912739&amp;guid=6e25a7f70a4914044b4f4d5d3ff46e0b&amp;type=3#StoneTabletTooltip_Base 5_0&quot;); height: 42px; -unity-background-scale-mode: scale-to-fit; background-repeat: repeat no-repeat; background-size: 309px 100%; background-position-x: left 0;"/>
                         <ui:VisualElement name="Middle" style="flex-grow: 1; flex-direction: row;">
-                            <ui:VisualElement name="Left" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base%204.png?fileID=2800000&amp;guid=5a84927834d913147990ae9a29b997a6&amp;type=3#StoneTabletTooltip_Base 4&quot;); width: 42px; height: auto; background-repeat: no-repeat repeat; -unity-background-scale-mode: scale-and-crop;"/>
+                            <ui:VisualElement name="Left" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base%204.png?fileID=-6105762337545070522&amp;guid=5a84927834d913147990ae9a29b997a6&amp;type=3#StoneTabletTooltip_Base 4_0&quot;); width: 42px; height: auto; background-repeat: no-repeat repeat; background-size: 100% 309px; background-position-y: top 0;"/>
                             <ui:VisualElement name="TabletExampleArea" style="flex-grow: 1; width: auto; align-content: flex-start; justify-content: center; align-items: center; margin-top: 21px; margin-bottom: 21px;">
                                 <ui:VisualElement name="TabletPreviewGrid" style="flex-grow: 0; flex-shrink: 0; justify-content: center; align-content: center;"/>
                             </ui:VisualElement>
-                            <ui:VisualElement name="Right" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base%204.png?fileID=2800000&amp;guid=5a84927834d913147990ae9a29b997a6&amp;type=3#StoneTabletTooltip_Base 4&quot;); width: 42px; height: auto; background-repeat: no-repeat repeat; -unity-background-scale-mode: scale-and-crop;"/>
+                            <ui:VisualElement name="Right" style="flex-grow: 0; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base%204.png?fileID=-6105762337545070522&amp;guid=5a84927834d913147990ae9a29b997a6&amp;type=3#StoneTabletTooltip_Base 4_0&quot;); width: 42px; height: auto; background-repeat: no-repeat repeat; background-size: 100% 306px; background-position-y: top 0;"/>
                         </ui:VisualElement>
                         <ui:VisualElement name="Bottom" style="flex-grow: 1; background-image: url(&quot;project://database/Assets/Sprite/UI/Inventory/StoneTabletTooltip_Base%205.png?fileID=-4172109237505912739&amp;guid=6e25a7f70a4914044b4f4d5d3ff46e0b&amp;type=3#StoneTabletTooltip_Base 5_0&quot;); height: 42px; -unity-background-scale-mode: scale-to-fit; background-repeat: repeat no-repeat; background-size: 309px 100%; background-position-x: left 0;"/>
                     </ui:VisualElement>

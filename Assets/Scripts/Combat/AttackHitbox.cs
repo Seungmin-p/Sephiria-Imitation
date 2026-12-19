@@ -57,6 +57,7 @@ public class AttackHitbox : MonoBehaviour
             
             //실제 타격 위치 확보
             Vector2 hitPosition = target.ClosestPoint(center);
+            attackData.hitPosition = hitPosition;
             
             //공격 결과
             DamageResult result = damageable.TakeDamage(attackData);

@@ -8,7 +8,8 @@ namespace MyInventory
     {
         //고정 수치, 퍼센트 비율(0 ~ 1)
         Flat,
-        Percentage
+        Percentage,
+        Number //+,- 없는 순수 숫자
     }
 
     //효과 종류별 UI 표시 정보

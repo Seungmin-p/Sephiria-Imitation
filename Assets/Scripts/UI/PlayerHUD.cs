@@ -13,6 +13,7 @@ public class PlayerHUD : MonoBehaviour
     [SerializeField] VisualTreeAsset dashSlotTemplate;
     [SerializeField] InventoryView inventoryView;
     [SerializeField] StatusUI statusUI;
+    [SerializeField] ItemSystem itemSystem;
     
     [Header("아이콘 이미지")]
     [SerializeField] Texture2D inventoryDefaultTexture;
@@ -47,12 +48,19 @@ public class PlayerHUD : MonoBehaviour
     private VisualElement inventoryIcon;
     private VisualElement statsIcon;
     
+    //포션 UI
+    private Inventory inventory;
+    private VisualElement potionIcon;
+    private Label potionCount;
+    
     //UI 갱신하면서 시작
     private void Start()
     {
         UpdateHealth();
         UpdateMana();
         UpdateDash();
+        
+        BindPotionInventory();
     }
 
     private void OnEnable()
@@ -68,6 +76,10 @@ public class PlayerHUD : MonoBehaviour
         dashArea = root.Q<VisualElement>("DashArea");
         inventoryIcon = root.Q<VisualElement>("InventoryIcon");
         statsIcon = root.Q<VisualElement>("StatsIcon");
+        
+        //포션
+        potionIcon = root.Q<VisualElement>("PotionIcon");
+        potionCount = root.Q<Label>("PotionCount");
 
         //호버 이벤트 등록
         inventoryIcon.RegisterCallback<PointerEnterEvent>(OnIconEnter);
@@ -86,6 +98,8 @@ public class PlayerHUD : MonoBehaviour
         playerStats.OnHealthChanged += UpdateHealth;
         playerStats.OnManaChanged += UpdateMana;
         playerMovement.OnDashChanged += UpdateDash;
+        
+        BindPotionInventory();
     }
 
     private void OnDisable()
@@ -94,6 +108,12 @@ public class PlayerHUD : MonoBehaviour
         playerStats.OnHealthChanged -= UpdateHealth;
         playerStats.OnManaChanged -= UpdateMana;
         playerMovement.OnDashChanged -= UpdateDash;
+        
+        if (inventory != null)
+        {
+            inventory.OnSlotUpdated -= OnPotionSlotUpdated;
+            inventory = null;
+        }
         
         //아이콘 이벤트 해제
         inventoryIcon.UnregisterCallback<PointerEnterEvent>(OnIconEnter);
@@ -216,5 +236,32 @@ public class PlayerHUD : MonoBehaviour
     private void OnStatusClick(ClickEvent evt)
     {
         statusUI?.ToggleWindow();
+    }
+    
+    //포션 표시를 위한 인벤토리 연결 및 이벤트 구독
+    private void BindPotionInventory()
+    {
+        if (inventory != null || itemSystem.InventoryModel == null)
+            return;
+
+        inventory = itemSystem.InventoryModel;
+        inventory.OnSlotUpdated += OnPotionSlotUpdated;
+
+        UpdatePotionCount();
+    }
+
+    //인벤토리 슬롯 변경 시 포션 수량 갱신
+    private void OnPotionSlotUpdated(int index)
+    {
+        UpdatePotionCount();
+    }
+
+    //포션 보유 수량 갱신
+    private void UpdatePotionCount()
+    {
+        int count = inventory.GetPotionCount();
+
+        potionCount.text = count > 0 ? count.ToString() : "";
+        potionIcon.style.opacity = count > 0 ? 1f : 0f;
     }
 }

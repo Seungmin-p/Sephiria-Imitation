@@ -10,9 +10,11 @@ namespace MyInventory
     {
         [SerializeField] private Vector2Int _offset;
         [SerializeField] private int _levelChange;
+        [SerializeField] private bool _extendToEdge; //인벤토리 끝까지 효과 적용
 
         public Vector2Int Offset => _offset;
         public int LevelChange => _levelChange;
+        public bool ExtendToEdge => _extendToEdge;
     }
 
     [CreateAssetMenu(fileName = "Item_Tablet_", menuName = "Inventory System/Item Data/Tablet", order = 2)]

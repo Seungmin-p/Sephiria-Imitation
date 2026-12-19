@@ -4,6 +4,7 @@ using UnityEngine;
 using FSM;
 using FSM.MonsterStates;
 
+[RequireComponent(typeof(MonsterStatusEffect))]
 public class Monster : MonoBehaviour, IDamageable
 {
     [Header("컴포넌트")]
@@ -32,6 +33,7 @@ public class Monster : MonoBehaviour, IDamageable
     [SerializeField] protected float attackCooldown = 1f;
 
     [Header("피격 연출")] 
+    [SerializeField] protected float hitColorDuration = 0.1f;
     [SerializeField] protected float hitStretchScale = 1.5f;
     [SerializeField] protected float hitStretchDuration = 0.1f;
     [SerializeField] protected float hitRecoverDuration = 0.1f;
@@ -54,10 +56,13 @@ public class Monster : MonoBehaviour, IDamageable
     //기타 변수
     [SerializeField] protected float currentHealth; //(체력 확인용)
     
+    private MonsterUI monsterUI;
+    private MonsterStatusEffect monsterStatusEffect;
     protected Vector2 hitDirection; //피격 방향 저장용
     protected Vector3 originalVisualScale;
     protected Color originalColor;
     protected Coroutine hitVisualCoroutine;
+    protected Coroutine hitColorCoroutine;
     protected Vector2 currentMoveDirection; //관성에 사용될 기존 이동 방향
     protected bool isDying;
     protected float currentShield;
@@ -102,7 +107,14 @@ public class Monster : MonoBehaviour, IDamageable
     public bool IsPlayerDetected => isPlayerDetected;
     public bool IsIdleLocked => idleLockTimer > 0f;
     public float HealthRatio => maxHealth > 0f ? currentHealth / maxHealth : 0f; //현재 체력 비율
+    public float ShieldRatio => maxShield > 0f ? currentShield / maxShield : 0f; //현재 보호막 비율
     public bool IsDying => isDying;
+    
+    //플레이어 공격 적중 이벤트(피격 대상, 공격 정보, 피해 결과)
+    public static event Action<Monster, AttackData, DamageResult> OnHitByPlayer;
+    
+    //체력 및 보호막 변경 이벤트
+    public event Action OnHealthAndShieldChanged;
 
     //===================== 기본 로직 =====================
     protected virtual void Awake()
@@ -113,6 +125,12 @@ public class Monster : MonoBehaviour, IDamageable
         originalVisualScale = body.localScale;
         originalColor = spriteRenderer.color;
         UpdateShieldMaterial();
+        
+        //몬스터 UI 확보 및 위치 초기화
+        monsterUI = GetComponentInChildren<MonsterUI>(true);
+        monsterStatusEffect = GetComponent<MonsterStatusEffect>();
+        UpdateMonsterUIPosition();
+        UpdateBurnEffectsPosition();
         
         slideMovement = new Rigidbody2D.SlideMovement
         {
@@ -235,8 +253,35 @@ public class Monster : MonoBehaviour, IDamageable
         //방향 및 그림자 x축 반전 진행
         spriteRenderer.flipX = shouldFlip;
 
-        if (shadow != null)
-            shadow.FlipXPosition();
+        FlipShadowAndUI();
+    }
+    
+    //그림자 X축 반전 및 UI 위치 갱신
+    protected void FlipShadowAndUI()
+    {
+        if (shadow == null) return;
+
+        shadow.FlipXPosition();
+        UpdateMonsterUIPosition();
+        UpdateBurnEffectsPosition();
+    }
+
+    //그림자 위치를 기준으로 UI X축 위치 갱신
+    private void UpdateMonsterUIPosition()
+    {
+        if (monsterUI == null || shadow == null) return;
+
+        Vector3 position = monsterUI.transform.localPosition;
+        position.x = shadow.transform.localPosition.x;
+        monsterUI.transform.localPosition = position;
+    }
+    
+    //그림자 위치를 기준으로 화상 이펙트 X축 위치 갱신
+    private void UpdateBurnEffectsPosition()
+    {
+        if (shadow == null || monsterStatusEffect == null) return;
+
+        monsterStatusEffect.UpdateBurnEffectsPosition(shadow.transform.localPosition.x);
     }
     
     //딜레이용 Idle 유지 시간 지정
@@ -257,6 +302,8 @@ public class Monster : MonoBehaviour, IDamageable
 
         //회복은 최대체력까지만 진행
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        
+        OnHealthAndShieldChanged?.Invoke();
     }
     
     //===================== 공격 로직 =====================
@@ -384,11 +431,27 @@ public class Monster : MonoBehaviour, IDamageable
             );
         }
         
+        //상태이상 피해 여부
+        bool isStatusEffectDamage = attackData.origin == DamageOrigin.StatusEffect;
+        
         //피격 전 보호막 존재 여부 저장
         bool hadShield = HasShield;
 
+        //화상 대상 무기 공격 피해량 보정
+        if (!Mathf.Approximately(attackData.burningTargetWeaponDamageMultiplier, 1f) &&
+            attackData.source == DamageSource.Player &&
+            attackData.origin == DamageOrigin.Weapon &&
+            TryGetComponent(out MonsterStatusEffect statusEffect) &&
+            statusEffect.IsBurning)
+        {
+            attackData.damage *= attackData.burningTargetWeaponDamageMultiplier;
+        }
+        
         //최종 데미지 계산
         float finalDamage = CalculateFinalDamage(attackData.damage);
+        
+        //피격 전 체력 저장
+        float previousHealth = currentHealth;
 
         //보호막 적용
         float previousShield = currentShield;
@@ -400,8 +463,8 @@ public class Monster : MonoBehaviour, IDamageable
 
         currentHealth = Mathf.Max(currentHealth - healthDamage, 0f);
 
-        //피격 시각 연출
-        PlayHitVisual();
+        //피격 시각 연출(상태이상 피해는 크기 변형 제외)
+        PlayHitVisual(!isStatusEffectDamage);
 
         //데미지 결과 생성
         DamageResult result = new(healthDamage, attackData.isCritical, DamageResult.HitResultType.Hit, attackData.element,
@@ -410,8 +473,9 @@ public class Monster : MonoBehaviour, IDamageable
         Debug.Log($"{name} 피해 : {healthDamage}, 현재 HP : {currentHealth}, " +
                   $"보호막 피해 : {shieldDamage}, 현재 보호막 : {currentShield}");
 
-        //피격 방향 저장
-        hitDirection = attackData.direction;
+        //상태이상 피해 제외, 피격 방향 저장
+        if (!isStatusEffectDamage || currentHealth <= 0f)
+            hitDirection = attackData.direction;
 
         //체력이 0이면 현재 행동 취소 후 사망 에어본 처리
         if (currentHealth <= 0f)
@@ -419,11 +483,20 @@ public class Monster : MonoBehaviour, IDamageable
             CancelCurrentAction();
             StartDeath();
             stateMachine.ChangeState(airborneState);
-            return result;
         }
-
+        
         //보호막 관련, Hit 상태 전환 처리
-        ShieldAndHitReaction(hadShield);
+        else if (!isStatusEffectDamage || hadShield)
+            ShieldAndHitReaction(hadShield);
+        
+        //체력 및 보호막 변경 이벤트 호출
+        if (!Mathf.Approximately(currentHealth, previousHealth) || !Mathf.Approximately(currentShield, previousShield) || isDying)
+            OnHealthAndShieldChanged?.Invoke();
+        
+        //플레이어 공격 적중 이벤트 호출
+        if (attackData.source == DamageSource.Player && !isStatusEffectDamage)
+            OnHitByPlayer?.Invoke(this, attackData, result);
+        
         return result;
     }
     
@@ -452,13 +525,21 @@ public class Monster : MonoBehaviour, IDamageable
     }
 
     //몬스터 피격 연출 시작
-    private void PlayHitVisual()
+    private void PlayHitVisual(bool useStretch)
     {
+        //색상 변경 연출
+        if (hitColorCoroutine != null)
+            StopCoroutine(hitColorCoroutine);
+
+        hitColorCoroutine = StartCoroutine(HitColorCoroutine());
+
+        //크기 변형이 필요하지 않다면 종료
+        if (!useStretch) return;
+
         if (hitVisualCoroutine != null)
             StopCoroutine(hitVisualCoroutine);
 
         body.localScale = originalVisualScale;
-        spriteRenderer.color = originalColor;
 
         hitVisualCoroutine = StartCoroutine(HitVisualCoroutine());
     }
@@ -466,9 +547,6 @@ public class Monster : MonoBehaviour, IDamageable
     //피격 연출 코루틴
     private IEnumerator HitVisualCoroutine()
     {
-        //색상 변경
-        spriteRenderer.color = Color.red;
-
         //변경될 크기
         Vector3 stretchedScale = new(
             originalVisualScale.x,
@@ -486,10 +564,7 @@ public class Monster : MonoBehaviour, IDamageable
             body.localScale = Vector3.Lerp(originalVisualScale, stretchedScale, t);
             yield return null;
         }
-
-        //색상 복귀
-        spriteRenderer.color = originalColor;
-
+        
         timer = 0f;
 
         //원래 크기로 복귀
@@ -503,6 +578,19 @@ public class Monster : MonoBehaviour, IDamageable
 
         body.localScale = originalVisualScale;
         hitVisualCoroutine = null;
+    }
+    
+    //피격 색상 변경 코루틴
+    private IEnumerator HitColorCoroutine()
+    {
+        //색상 변경
+        spriteRenderer.color = Color.red;
+
+        yield return new WaitForSeconds(hitColorDuration);
+
+        //색상 복귀
+        spriteRenderer.color = originalColor;
+        hitColorCoroutine = null;
     }
 
     //피격 넉백
@@ -581,6 +669,12 @@ public class Monster : MonoBehaviour, IDamageable
         {
             StopCoroutine(hitVisualCoroutine);
             hitVisualCoroutine = null;
+        }
+        
+        if (hitColorCoroutine != null)
+        {
+            StopCoroutine(hitColorCoroutine);
+            hitColorCoroutine = null;
         }
 
         body.localScale = originalVisualScale;
